@@ -1,0 +1,22 @@
+# Sentaurus markups information - Wed Aug 19 01:31:23 2015
+# Version - J-2014.06.388444 (Production)
+default winding 1
+layout open CMOSInv.gds Inverter
+cell transform 1 0 0 0 0
+layer configure 1:0 -name NWELL -fill #00ff00 -pattern fill12-a -outline #00ff00 -lineStyle solid -lineWidth 1 
+layer configure 2:0 -name NACTIVE -fill #990000 -pattern empty -outline #ff0000 -lineStyle solid -lineWidth 1 
+layer configure 3:0 -name PACTIVE -fill #f0f000 -pattern fill12-c -outline #f0f000 -lineStyle solid -lineWidth 1 
+layer configure 5:0 -name POLY -fill #00f0f0 -pattern fill12-e -outline #00f0f0 -lineStyle solid -lineWidth 1 
+layer configure 9:0 -name CONT -fill #ffffff -pattern fill12-a -outline #ffffff -lineStyle solid -lineWidth 1 
+layer configure 10:0 -name PWELL -fill #ffff99 -pattern fill12-b -outline #9999ff -lineStyle solid -lineWidth 1 
+layer configure 16:0 -name source -fill #ff0000 -pattern fill12 -outline #ff0000 -lineStyle solid -lineWidth 1 
+layer configure 17:0 -name drain -fill #009900 -pattern fill12-a -outline #99ff00 -lineStyle solid -lineWidth 1 
+layer configure 21:0 -name gate -fill #9900ff -pattern fill12-e -outline #9900ff -lineStyle solid -lineWidth 1 
+layer configure 22:0 -name IN -fill #0000ff -pattern plus -outline #000099 -lineStyle solid -lineWidth 1 
+layer configure 23:0 -name OUT -fill #0000ff -pattern fill12 -outline #0000ff -lineStyle solid -lineWidth 1 
+stretch add {2225 7540 3250 7540} Lg_PMOS
+stretch add {1500 5560 2500 5560} Lg_NMOS
+gauge add {2150 4570 2150 6550} NMOS
+gauge add {2750 8530 2750 6550} PMOS
+select clear
+catch {view default}

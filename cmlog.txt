@@ -1,0 +1,5 @@
+DATE: 12/26/26-15:57:22.767 cmlog.txt
+
+12/26/26-15:57:22.820|This localhost (server) information:
+	Name:    localhost
+	Address: 127.0.0.1

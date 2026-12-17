@@ -1,0 +1,64 @@
+
+****************************************************************************
+***                       Sentaurus Workbench gjob                       ***
+***                          Version T-2022.03                           ***
+***                      (0.7486838, x86_64, Linux)                      ***
+***                                                                      ***
+***                Copyright (c) 1994-2022 Synopsys, Inc.                ***
+***                                                                      ***
+***  This software and the associated documentation are confidential     ***
+***  and proprietary to Synopsys, Inc.  Your use or disclosure of this   ***
+***  software is subject to the terms and conditions of a written        ***
+***  license agreement between you, or your company, and Synopsys, Inc.  ***
+****************************************************************************
+
+gjob is running on host 'localhost' by user 'posemi0028'
+Binary '/tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/gjob'
+Command line options '-verbose -nice 19 --max_threads 4 -job 95 -swb_pid 786532 -gsub_pid 806829 -gsub_host localhost -gsub_port 34163 /home/posemi0028/STDB/TP_Calib'
+Current directory '/home/posemi0028/STDB/TP_Calib'
+Project organization 'Traditional'
+Some relevant environment variables:
+	STROOT=/tools/synopsys/sentaurus/T-2022.03
+	STRELEASE=T-2022.03
+	STROOT_LIB=/tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/lib
+	STDB=/home/posemi0028/STDB
+	DATEX=/tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/lib/datexcodes.txt
+	DISPLAY=localhost:11.0
+
+Project '/home/posemi0028/STDB/TP_Calib'
+Loading global tool database '/tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/lib/glib2/tooldb.tcl'
+INITIALIZING PREPROCESSOR:
+Application mode: traditional
+Loading project tool database '/home/posemi0028/STDB/TP_Calib/gtooldb.tcl'
+Loading project tree '/home/posemi0028/STDB/TP_Calib/gtree.dat'
+Loading jobs and dependence graph '"/home/posemi0028/STDB/TP_Calib/gexec.cmd"'
+Loading project variables '/home/posemi0028/STDB/TP_Calib/gvars.dat'
+--Get files to preprocess...
+--Create file handlers...
+--Read the toolflow...
+--Analyze tool-file dependencies...
+--Read all nodes to preprocess...
+--Group nodes into experiments...
+--Get all variables...
+--Get all parameters...
+PREPROCESSOR SUCCESSFULLY INITIALIZED.
+PREPROCESSING STEP 1:
+Reading file /home/posemi0028/STDB/TP_Calib/IdVg_des.cmd
+Reading file /home/posemi0028/STDB/TP_Calib/sdevice.par
+PREPROCESSING STEP 2:
+---------------------------------------
+Preprocessing file /home/posemi0028/STDB/TP_Calib/IdVg_des.cmd for node 95
++++Preprocessing results written to /home/posemi0028/STDB/TP_Calib/pp95_des.cmd
+---------------------------------------
+Preprocessing file /home/posemi0028/STDB/TP_Calib/sdevice.par for node 95
++++Preprocessing results written to /home/posemi0028/STDB/TP_Calib/pp95_des.par
+Executing 'sdevice --xml' binary in original user environment
+Start Simulation section
+09:39:58 Dec 17 2026     job 95 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp95_des.cmd"
+09:57:19 Dec 17 2026 +++ job 95 <sdevice> done: exit(0)
+End Simulation section
+Start Epilogue section
+09:57:19 Dec 17 2026 *** job 95 pre/post execution: eval " gjob::find_extracted_vars "/home/posemi0028/STDB/TP_Calib" n95_des.out 95 "
+End Epilogue section
+Job succeeded
+gjob exits with status 0

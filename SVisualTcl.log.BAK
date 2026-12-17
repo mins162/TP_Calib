@@ -1,0 +1,57 @@
+###########################################
+# Sentaurus Visual T-2022.03.
+# Tcl log file.
+#------------------------------------------
+# Date: Nov 15, 2026. 23:05:43.
+# Version: 33.0.7486838 (0.7486838)
+# Mode: Interactive (GUI).
+# Mesa: enabled.
+# Hostname: posemi01.
+# Machine: Linux, x86_64, x86_64.
+# Kernel: 4.18.0-348.7.1.el8_5.x86_64.
+###########################################
+
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n25_des.plt
+create_plot -1d
+select_plots {Plot_1}
+#-> Plot_1
+#-> Plot_1
+#-> IdVg_VdLin_n25_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n57_des.plt
+#-> IdVg_VdLin_n57_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n85_des.plt
+#-> IdVg_VdLin_n85_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n113_des.plt
+#-> IdVg_VdLin_n113_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n141_des.plt
+#-> IdVg_VdLin_n141_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n25_des.plt
+#-> IdVg_VdSat_n25_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n57_des.plt
+#-> IdVg_VdSat_n57_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n85_des.plt
+#-> IdVg_VdSat_n85_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n113_des.plt
+#-> IdVg_VdSat_n113_des
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n141_des.plt
+#-> IdVg_VdSat_n141_des
+create_curve -axisX {gate OuterVoltage} -axisY {drain TotalCurrent} -dataset {IdVg_VdLin_n25_des IdVg_VdLin_n57_des IdVg_VdLin_n85_des IdVg_VdLin_n113_des IdVg_VdLin_n141_des} -plot Plot_1
+#-> Curve_1 Curve_2 Curve_3 Curve_4 Curve_5
+set_curve_prop {Curve_1} -plot Plot_1 -label Lgate_1
+#-> 0
+set_curve_prop {Curve_2} -plot Plot_1 -label Lgate_2
+#-> 0
+set_curve_prop {Curve_3} -plot Plot_1 -label Lgate_3
+#-> 0
+select_plots {Plot_1}
+#-> Plot_1
+set_plot_prop -plot {Plot_1} -hide_legend
+#-> 0
+set_plot_prop -plot {Plot_1} -title Plot_1
+#-> 0
+undo
+undo
+set_curve_prop {Curve_4} -plot Plot_1 -label Lgate_5
+#-> 0
+set_curve_prop {Curve_5} -plot Plot_1 -label Lgate_10
+#-> 0

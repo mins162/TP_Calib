@@ -1,0 +1,143 @@
+###########################################
+# Sentaurus Visual T-2022.03.
+# Tcl log file.
+#------------------------------------------
+# Date: Nov 14, 2026. 14:10:37.
+# Version: 33.0.7486838 (0.7486838)
+# Mode: Interactive (GUI).
+# Mesa: enabled.
+# Hostname: posemi01.
+# Machine: Linux, x86_64, x86_64.
+# Kernel: 4.18.0-348.7.1.el8_5.x86_64.
+###########################################
+
+load_file /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n24_des.plt
+create_plot -1d
+select_plots {Plot_1}
+#-> Plot_1
+#-> Plot_1
+#-> IdVg_VdLin_n24_des
+set cdir /home/posemi0028/STDB/Week6_NINT_CMOS
+#-> /home/posemi0028/STDB/Week6_NINT_CMOS
+proc ana {N t Lg} {global cdir; load_file $cdir/IdVg_VdLin_n${N}_des.plt -name L$N; load_file $cdir/IdVg_VdSat_n${N}_des.plt -name S$N; set vg [get_variable_data "gate OuterVoltage" -dataset L$N]; set id [get_variable_data "drain TotalCurrent" -dataset L$N]; set n [llength $vg]; set Icc [expr {1e-7/$Lg}]; set vth -99; for {set i 1} {$i<$n} {incr i} {set a [expr {abs([lindex $id [expr {$i-1}]])}]; set b [expr {abs([lindex $id $i])}]; if {$a>0 && $a<$Icc && $b>=$Icc} {set va [lindex $vg [expr {$i-1}]]; set vb [lindex $vg $i]; set vth [expr {$va+($vb-$va)*(log10($Icc)-log10($a))/(log10($b)-log10($a))}]; break}}; set ss 1e9; for {set i 1} {$i<$n} {incr i} {set a [expr {abs([lindex $id [expr {$i-1}]])}]; set b [expr {abs([lindex $id $i])}]; if {$a>1e-13 && $b<$Icc && $b>$a} {set s [expr {1000.0*abs([lindex $vg $i]-[lindex $vg [expr {$i-1}]])/(log10($b)-log10($a))}]; if {$s<$ss} {set ss $s}}}; set gmax 0.0; set k 1; for {set i 1} {$i<$n} {incr i} {set g [expr {abs(abs([lindex $id $i])-abs([lindex $id [expr {$i-1}]]))/abs([lindex $vg $i]-[lindex $vg [expr {$i-1}]])}]; if {$g>$gmax} {set gmax $g; set k $i}}; set vk [expr {abs(([lindex $vg $k]+[lindex $vg [expr {$k-1}]])/2.0)}]; set ik [expr {(abs([lindex $id $k])+abs([lindex $id [expr {$k-1}]]))/2.0}]; set sg [expr {$t eq "n" ? 1.0 : -1.0}]; set vtgm [expr {$sg*($vk-$ik/$gmax-0.025)}]; set vs [get_variable_data "gate OuterVoltage" -dataset S$N]; set is [get_variable_data "drain TotalCurrent" -dataset S$N]; set ion [expr {abs([lindex $is end])}]; set ioff [expr {abs([lindex $is 0])}]; return [format "n%d %s L=%s Vcc=%.3f Vgm=%.3f Ion=%.3e Ioff=%.3e R=%.2e SS=%.1f Vg=%.2f..%.2f np=%d" $N $t $Lg $vth $vtgm $ion $ioff [expr {$ion/$ioff}] $ss [lindex $vs 0] [lindex $vs end] $n]}
+set res {}; foreach {N t L} {24 n 1 43 n 2 71 n 3 99 n 5 127 n 10 57 p 2 85 p 3 113 p 5} {if {[catch {lappend res [ana $N $t $L]} e]} {lappend res "n$N ERR $e"}}; join $res " ## "
+#-> n24 n L=1 Vcc=0.949 Vgm=0.968 Ion=9.415e-05 Ioff=1.344e-14 R=7.00e+09 SS=109.0 Vg=0.00..3.00 np=19 ## n43 n L=2 Vcc=0.829 Vgm=0.868 Ion=6.189e-05 Ioff=2.293e-14 R=2.70e+09 SS=107.1 Vg=0.00..3.00 np=19 ## n71 n L=3 Vcc=0.823 Vgm=0.863 Ion=4.196e-05 Ioff=3.742e-15 R=1.12e+10 SS=106.3 Vg=0.00..3.00 np=19 ## n99 n L=5 Vcc=0.880 Vgm=0.921 Ion=2.351e-05 Ioff=2.931e-14 R=8.02e+08 SS=108.1 Vg=0.00..3.00 np=19 ## n127 n L=10 Vcc=0.908 Vgm=0.954 Ion=1.220e-05 Ioff=3.439e-14 R=3.55e+08 SS=109.6 Vg=0.00..3.00 np=19 ## n57 p L=2 Vcc=-0.893 Vgm=-0.830 Ion=2.459e-05 Ioff=7.635e-16 R=3.22e+10 SS=102.3 Vg=0.00..-3.00 np=19 ## n85 p L=3 Vcc=-0.896 Vgm=-0.837 Ion=1.650e-05 Ioff=8.533e-15 R=1.93e+09 SS=102.2 Vg=0.00..-3.00 np=19 ## n113 p L=5 Vcc=-0.948 Vgm=-0.888 Ion=8.531e-06 Ioff=4.124e-15 R=2.07e+09 SS=103.9 Vg=0.00..-3.00 np=19
+exec sh -c "ls -la $cdir/n25_des.* $cdir/n141_des.* | tail -n 12; grep -c 'Computing step' $cdir/n25_des.out; grep 'drain ' $cdir/n25_des.out | tail -n 2"
+#-> -rw-rw-r-- 1 posemi0028 posemi0028    21076 Nov 14 14:19 /home/posemi0028/STDB/Week6_NINT_CMOS/n141_des.plt
+#-> -rw-rw-r-- 1 posemi0028 posemi0028       58 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n141_des.sta
+#-> -rw-rw-r-- 1 posemi0028 posemi0028 11866228 Nov 12 18:31 /home/posemi0028/STDB/Week6_NINT_CMOS/n141_des.tdr
+#-> -rw-rw-r-- 1 posemi0028 posemi0028   172011 Nov 14 14:19 /home/posemi0028/STDB/Week6_NINT_CMOS/n141_des.xml
+#-> -rw-rw-r-- 1 posemi0028 posemi0028        0 Nov 14 14:08 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.err
+#-> -rw-rw-r-- 1 posemi0028 posemi0028     3672 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.job
+#-> -rw-rw-r-- 1 posemi0028 posemi0028   317121 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.log
+#-> -rw-rw-r-- 1 posemi0028 posemi0028   317726 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.out
+#-> -rw-rw-r-- 1 posemi0028 posemi0028    33734 Nov 14 14:13 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.plt
+#-> -rw-rw-r-- 1 posemi0028 posemi0028       51 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.sta
+#-> -rw-rw-r-- 1 posemi0028 posemi0028  9975789 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.tdr
+#-> -rw-rw-r-- 1 posemi0028 posemi0028   330969 Nov 14 14:16 /home/posemi0028/STDB/Week6_NINT_CMOS/n25_des.xml
+#-> 121
+#->  drain       -3.000E+00      -1.069E-18        -4.412E-05       -4.412E-05
+#->  drain       -3.000E+00      -1.069E-18        -4.469E-05       -4.469E-05
+proc mkplot {name title Ns Ls pre} {create_plot -1d -name $name; select_plots $name; set cols {red green blue orange magenta}; set j 0; foreach N $Ns L $Ls {set ds $pre$N; set id [get_variable_data "drain TotalCurrent" -dataset $ds]; set a {}; foreach v $id {lappend a [expr {abs($v)}]}; create_variable -name aId -dataset $ds -values $a; create_curve -name c$ds -dataset $ds -axisX "gate OuterVoltage" -axisY aId; set_curve_prop c$ds -label "Lg = $L um" -color [lindex $cols $j] -line_style solid -line_width 3; incr j}; set_axis_prop -axis y -type log -title {|Id| (A/um)} -title_font_size 14 -scale_font_size 12; set_axis_prop -axis x -title {Vg (V)} -title_font_size 14 -scale_font_size 12; set_plot_prop -title $title -title_font_size 14 -show_legend; set_legend_prop -location bottom_right -label_font_size 11}
+catch {remove_plots Plot_1}; mkplot NS "NMOS Id-Vg (Vd = 3 V)" {24 43 71 99 127} {1 2 3 5 10} S; mkplot NL "NMOS Id-Vg (Vd = 0.05 V)" {24 43 71 99 127} {1 2 3 5 10} L
+#-> 0
+exec sh -c "tail -n 3 $cdir/n25_des.out; ls $cdir/IdVg_*n25_des.plt $cdir/IdVg_*n141_des.plt 2>&1; tail -n 2 $cdir/n141_des.out 2>&1"
+#-> total cpu: 483.72 s (0 h:08 m:03 s)
+#-> Sentaurus Device simulation finished (Date: Sat Nov 14 14:16:45 2026  (KST)).
+#-> ********************************* Good Bye ! *********************************
+#-> /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n141_des.plt
+#-> /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n25_des.plt
+#-> /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n141_des.plt
+#-> /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n25_des.plt
+#->    28      1.31e+02   1.00e+00   6.94e-02   4.37e+02    0         1     28.80
+#->    29      1.32e+02   1.00e+00   7.12e-02   1.42e+03    0         1     29.82
+ana 25 p 1
+#-> n25 p L=1 Vcc=-1.053 Vgm=-1.002 Ion=4.469e-05 Ioff=5.670e-15 R=7.88e+09 SS=112.2 Vg=0.00..-3.00 np=19
+exec sh -c "mkdir -p ~/claude_backup; ls -l --time-style=+%m-%d_%H:%M $cdir/IdVg_*n141_des.plt $cdir/n141_des.out; cp -p $cdir/IdVg_VdLin_n141_des.plt $cdir/IdVg_VdSat_n141_des.plt ~/claude_backup/; ls ~/claude_backup"
+#-> -rw-rw-r-- 1 posemi0028 posemi0028  16332 11-12_17:06 /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdLin_n141_des.plt
+#-> -rw-rw-r-- 1 posemi0028 posemi0028  16332 11-12_17:08 /home/posemi0028/STDB/Week6_NINT_CMOS/IdVg_VdSat_n141_des.plt
+#-> -rw-rw-r-- 1 posemi0028 posemi0028 193095 11-14_14:21 /home/posemi0028/STDB/Week6_NINT_CMOS/n141_des.out
+#-> IdVg_VdLin_n141_des.plt
+#-> IdVg_VdSat_n141_des.plt
+exec sh -c "cd $cdir; cp -p IdVg_VdLin_n57_des.plt IdVg_VdSat_n57_des.plt IdVg_VdLin_n85_des.plt IdVg_VdSat_n85_des.plt IdVg_VdLin_n113_des.plt IdVg_VdSat_n113_des.plt IdVg_VdLin_n25_des.plt IdVg_VdSat_n25_des.plt ~/claude_backup/; ls ~/claude_backup | tr '\n' ' '"
+#-> IdVg_VdLin_n113_des.plt IdVg_VdLin_n141_des.plt IdVg_VdLin_n25_des.plt IdVg_VdLin_n57_des.plt IdVg_VdLin_n85_des.plt IdVg_VdSat_n113_des.plt IdVg_VdSat_n141_des.plt IdVg_VdSat_n25_des.plt IdVg_VdSat_n57_des.plt IdVg_VdSat_n85_des.plt
+exec sh -c "grep 'drain ' $cdir/n141_des.out | tail -n 1; grep -c 'Newton didn' $cdir/n141_des.out; tail -n 1 $cdir/n141_des.out; date +%H:%M"
+#-> drain       -1.831E+00      -1.474E-18         7.110E-15        7.108E-15
+#-> 14
+#->     4      3.13e+08   1.00e+00   1.72e-02   5.61e+02    0         1      4.70
+#-> 14:23
+proc st {f p ttl} {global cdir; set ds [load_file $cdir/$f -name D_$p]; create_plot -dataset $ds -name $p; select_plots $p; catch {set_field_prop NetActive -plot $p -show_bands}; set_plot_prop -plot $p -title $ttl -title_font_size 14; catch {zoom_plot -plot $p -window {10 -0.6 30 2.6}}; return $p}; remove_plots [list_plots]; st n8_fps.tdr A1 "NMOS (Lg = 1 um) - LOCOS"; st n9_fps.tdr A2 "PMOS (Lg = 1 um) - LOCOS"
+
+The program was unexpectedly terminated.
+Signal SIGSEGV caught: Invalid memory reference.
+
+Stack Dump:
+#2 0x000x1550b5589c70 in /lib64/libpthread.so.0(0x1550b5589c20 + 0x50)
+#3 0x00000000x314ec28 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(daal::InternalPlotInteractor::paintEvent(QPaintEvent*) + 0x4)
+#4 0x000x1550b4e27bdc in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QWidget::event(QEvent*) + 0x256)
+#5 0x000x1550b4de7bce in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplicationPrivate::notify_helper(QObject*, QEvent*) + 0x7f)
+#6 0x000x1550b4df0480 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplication::notify(QObject*, QEvent*) + 0x188)
+#7 0x00000000x12e3684 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoGUIApplication::notify(QObject*, QEvent*) + 0x42)
+#8 0x000x1550b48a7bd4 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QCoreApplication::notifyInternal2(QObject*, QEvent*) + 0x11a)
+#9 0x000x1550b4e202cc in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QWidgetPrivate::sendPaintEvent(QRegion const&) + 0x26)
+#a 0x000x1550b4e2125c in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QWidgetPrivate::drawWidget(QPaintDevice*, QRegion const&, QPoint const&, QFlags<QWidgetPrivate::DrawWidgetFlag>, QPainter*, QWidgetRepaintManager*) + 0x7be)
+#b 0x000x1550b4dfd1d2 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QWidgetPrivate::shouldDiscardSyncRequest() const + 0x3959)
+#c 0x000x1550b4dfe35e in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QWidgetPrivate::shouldDiscardSyncRequest() const + 0x421f)
+#d 0x000x1550b4e49aa8 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QDesktopWidget::qt_metacall(QMetaObject::Call, int, void**) + 0x5774)
+#e 0x000x1550b4e4ae00 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QDesktopWidget::qt_metacall(QMetaObject::Call, int, void**) + 0x6120)
+#f 0x000x1550b4de7bce in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplicationPrivate::notify_helper(QObject*, QEvent*) + 0x7f)
+#10 0x000x1550b4df0480 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplication::notify(QObject*, QEvent*) + 0x188)
+#11 0x00000000x12e3684 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoGUIApplication::notify(QObject*, QEvent*) + 0x42)
+#12 0x000x1550b48a7bd4 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QCoreApplication::notifyInternal2(QObject*, QEvent*) + 0x11a)
+#13 0x000x1550b35ff50e in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Gui.so.5(QGuiApplicationPrivate::processExposeEvent(QWindowSystemInterfacePrivate::ExposeEvent*) + 0x87)
+#14 0x000x1550b35ff7aa in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Gui.so.5(QGuiApplicationPrivate::processWindowSystemEvent(QWindowSystemInterfacePrivate::WindowSystemEvent*) + 0x135)
+#15 0x000x1550b35d9388 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Gui.so.5(QWindowSystemInterface::sendWindowSystemEvents(QFlags<QEventLoop::ProcessEventsFlag>) + 0xac)
+#16 0x000x15509d5da024 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5XcbQpa.so.5(QXcbNativeInterface::dumpNativeWindows(unsigned long long) const + 0x9eba)
+#17 0x000x1550b179caba in /lib64/libglib-2.0.so.0(g_main_context_dispatch + 0x15d)
+#18 0x000x1550b179cf20 in /lib64/libglib-2.0.so.0(0x1550b179cd18 + 0x208)
+#19 0x000x1550b179cde0 in /lib64/libglib-2.0.so.0(g_main_context_iteration + 0x30)
+#1a 0x000x1550b48fd952 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) + 0xd1)
+#1b 0x00000000x12dad4e in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoFileManager::LoadFile(QString const&, QStringList&, daal3d::LoadingOptions&) + 0x1ef)
+#1c 0x00000000x1f0f1d8 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(Commands::CmdLoadFile::doRedo() + 0x524)
+#1d 0x00000000x1f10746 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoCommand<Commands::CmdLoadFile>::runMakoCmd() + 0x20b)
+#1e 0x00000000x1f1083c in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(Commands::CommonCommand<Commands::CmdLoadFile>::runMakoCmd() + 0x3e)
+#1f 0x00000000x21b528a in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoCommand<Commands::CmdLoadFile>::executeCommand(void*, Tcl_Interp*, int, Tcl_Obj* const*) + 0x39d)
+#20 0x00000000x37e63d5 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(0x37e61f3 + 0x1e2)
+#21 0x00000000x37eabe6 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(TclNRRunCallbacks + 0x53)
+#22 0x00000000x37eac2a in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(Tcl_EvalObjv + 0x2d)
+#23 0x00000000x37ec5bf in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(0x37ebd8d + 0x832)
+#24 0x00000000x37ec3df in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(Tcl_EvalEx + 0x1a)
+#25 0x00000000x37ec3f9 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(Tcl_Eval + 0x19)
+#26 0x00000000x12cdf3c in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoApplication::runTclCommand(QString const&) + 0xc6)
+#27 0x000x1550b48dd4fa in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QObject::setProperty(char const*, QVariant const&) + 0x15d5)
+#28 0x00000000x13983dc in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(CommandPaneWidget::commandEntered(QString const&) + 0x26)
+#29 0x000x1550b48dd496 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QObject::setProperty(char const*, QVariant const&) + 0x15a3)
+#2a 0x00000000x139892c in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(ConsoleWidget::commandEntered(QString const&) + 0x26)
+#2b 0x00000000x132b158 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(ConsoleWidget::keyPressEvent(QKeyEvent*) + 0x1f4)
+#2c 0x000x1550b4e28d58 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QWidget::event(QEvent*) + 0xb14)
+#2d 0x000x1550b4ed37ec in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QFrame::event(QEvent*) + 0x1e)
+#2e 0x000x1550b4ed64a2 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QAbstractScrollArea::event(QEvent*) + 0x231)
+#2f 0x000x1550b4fa745a in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QTextEdit::event(QEvent*) + 0xad)
+#30 0x000x1550b4de7bce in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplicationPrivate::notify_helper(QObject*, QEvent*) + 0x7f)
+#31 0x000x1550b4df13a8 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplication::notify(QObject*, QEvent*) + 0x91c)
+#32 0x00000000x12e3684 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoGUIApplication::notify(QObject*, QEvent*) + 0x42)
+#33 0x000x1550b48a7bd4 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QCoreApplication::notifyInternal2(QObject*, QEvent*) + 0x11a)
+#34 0x000x1550b4e4abcc in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QDesktopWidget::qt_metacall(QMetaObject::Call, int, void**) + 0x6006)
+#35 0x000x1550b4de7bce in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplicationPrivate::notify_helper(QObject*, QEvent*) + 0x7f)
+#36 0x000x1550b4df0480 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Widgets.so.5(QApplication::notify(QObject*, QEvent*) + 0x188)
+#37 0x00000000x12e3684 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(MakoGUIApplication::notify(QObject*, QEvent*) + 0x42)
+#38 0x000x1550b48a7bd4 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QCoreApplication::notifyInternal2(QObject*, QEvent*) + 0x11a)
+#39 0x000x1550b35fa976 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Gui.so.5(QGuiApplicationPrivate::processKeyEvent(QWindowSystemInterfacePrivate::KeyEvent*) + 0x143)
+#3a 0x000x1550b35ff95e in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Gui.so.5(QGuiApplicationPrivate::processWindowSystemEvent(QWindowSystemInterfacePrivate::WindowSystemEvent*) + 0x20f)
+#3b 0x000x1550b35d9388 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Gui.so.5(QWindowSystemInterface::sendWindowSystemEvents(QFlags<QEventLoop::ProcessEventsFlag>) + 0xac)
+#3c 0x000x15509d5da024 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5XcbQpa.so.5(QXcbNativeInterface::dumpNativeWindows(unsigned long long) const + 0x9eba)
+#3d 0x000x1550b179caba in /lib64/libglib-2.0.so.0(g_main_context_dispatch + 0x15d)
+#3e 0x000x1550b179cf20 in /lib64/libglib-2.0.so.0(0x1550b179cd18 + 0x208)
+#3f 0x000x1550b179cde0 in /lib64/libglib-2.0.so.0(g_main_context_iteration + 0x30)
+#40 0x000x1550b48fd86c in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) + 0x5e)
+#41 0x000x1550b48a6936 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) + 0x11b)
+#42 0x000x1550b48ae2b8 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/lib/libQt5Core.so.5(QCoreApplication::exec() + 0x7c)
+#43 0x00000000x12b7036 in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(RunMako(int, char**) + 0x1e6b)
+#44 0x00000000x12635dc in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(main + 0x1b6)
+#45 0x000x1550b2938586 in /lib64/libc.so.6(__libc_start_main + 0xf3)
+#46 0x00000000x12a2e3d in /tools/synopsys/sentaurus/T-2022.03/tcad/T-2022.03/linux64/bin/svisual_bin/svisual_exec(0x12a2e14 + 0x29)

@@ -1,0 +1,5 @@
+
+Supernodal had problems (zero pivot) !
+
+[12/16/2026 00:06:06] [26585@143.248.230.29] INFO: License server is unreachable (Network connectivity issue or Server down). Lost licenses. Your job is suspended during reconnect. (SCL-200)
+[12/16/2026 00:08:28] [26585@143.248.230.189 sdevice_all 1 keys] INFO: Reacquired license after server disconnect. (SCL-203)

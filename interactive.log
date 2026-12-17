@@ -1,0 +1,1718 @@
+****************************************************************************
+***                          Sentaurus Process                           ***
+***                        Version Q-2019.12-SP1                         ***
+***                       (1.1501, x86_64, Linux)                        ***
+***                                                                      ***
+***                       Copyright (C) 1993-2002                        ***
+***          The board of regents of the University of Florida           ***
+***                       Copyright (C) 1994-2019                        ***
+***                            Synopsys, Inc.                            ***
+***                                                                      ***
+***  This software and the associated documentation are confidential     ***
+***  and proprietary to Synopsys, Inc.  Your use or disclosure of this   ***
+***  software is subject to the terms and conditions of a written        ***
+***  license agreement between you, or your company, and Synopsys, Inc.  ***
+****************************************************************************
+
+Compiled Sat Feb 15 22:59:40 PST 2020 on tcadprod10
+
+      Started at: Wed Nov 20 13:08:13 2024 (KST)
+       User name: eom
+       Host name: hjcello.postech.ac.kr
+             PID: 44847
+    Architecture: x86_64
+Operating system: Linux rel. 4.4.190 ver. #1 SMP Thu Feb 18 02:39:30 KST 2021
+
+No inputfile given - enter command line mode
+            sprocess: Checking out at Wed Nov 20 13:08:13 2024
+                      Checked out at Wed Nov 20 13:08:13 2024
+
+Loading models file: /usr/synopsys/sentaurus/Q_2019.12-SP1a/tcad/current/lib/sprocess-30.0.1501/TclLib/SPROCESS.models... done.
+[1m
+** Warning **
+[0mSetFastMode etch.depo.only: Execute etch, deposit only  !
+
+ ... continuing execution
+
+------------------------------------------------------------------- icwb -----
+icwb gds.file= "mpw_p1_001_r2.gds" cell= "mpw_p1_001" layer.names= {LOCOS NWELL PWELL POLY NACTIVE PACTIVE} layer.numbers= {1:0 2:0 3:0 6:0 7:0 8:0} sim2d= "-2845750 1820000.0 -2792250 1820000" scale= 0.00100
+------------------------------------------------------------------------------
+------------------------------------------------------------------- grid -----
+grid set.min.edge= 0.00150<um> set.min.normal.size= 0.300<um> set.normal.growth.ratio.2d= 1.62
+------------------------------------------------------------------------------
+----------------------------------------------------------------- mgoals -----
+mgoals accuracy= 6.00e-04<um>
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox left
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox right
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox back
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox front
+------------------------------------------------------------------------------
+icwb: Centered Bounding Box -> 0  53.5  0  0 
+------------------------------------------------------------------- icwb -----
+icwb bbox xmin
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox xmax
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox ymin
+------------------------------------------------------------------------------
+------------------------------------------------------------------- icwb -----
+icwb bbox ymax
+------------------------------------------------------------------------------
+icwb: Layout Bounding Box -> -2845.75  -2792.25  1820  1820 
+------------------------------------------------------------------- line -----
+line X location= 0.00e+00<um> spacing= 100.00<um> tag= "top"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- line -----
+line X location= 10.00<um> spacing= 100.00<um> tag= "bottom"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- line -----
+line Y location= 0.00e+00<um> spacing= 3000.00<um> tag= "left"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- line -----
+line Y location= 53.50<um> spacing= 3000.00<um> tag= "right"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- math -----
+math numThreads= 4
+------------------------------------------------------------------------------
+------------------------------------------------------------------- math -----
+math coord.ucs
+------------------------------------------------------------------------------
+----------------------------------------------------------------- region -----
+region xlo= "top" xhi= "bottom" ylo= "left" yhi= "right" substrate Silicon
+------------------------------------------------------------------------------
+------------------------------------------------------------------- init -----
+init Silicon concentration= 1.00e+15<cm-3> field= "Boron" wafer.orient= {0.00e+00 0.00e+00 1.00} notch.direction= {1.00 1.00 0.00e+00} slice.angle= 45.00<degree> !DelayFullD
+------------------------------------------------------------------------------
+          sprocess2d: Checking out at Wed Nov 20 13:08:17 2024
+                      Checked out at Wed Nov 20 13:08:17 2024
+
+Creating structure...
+Recreating refinements to take into account updated simulation dimension.
+Done recreating refinements.
+
+
+Points: 4
+Nodes: 4
+Edges: 5
+Faces: 2
+Volumes: 0
+
+-------------------------------------------------------------- refinebox -----
+refinebox interface.materials= {Silicon Oxide}
+------------------------------------------------------------------------------
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Loading Advanced Calibration 2019.03 (1.0)
+
+------------------------------------------------ Compatibility P-2019.03 ------
+Applying parameters of release P-2019.03
+-------------------------------------------------------------------------------
+
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse IncreaseRatio 2.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse ReduceRatio 0.25
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse delT 10.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse delNT 50.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse InitTimeStep 1.0e-04
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse MaxGrowthStep 4.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse delTox 50.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse UseOxidationTimeStepEstimate 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse dThickness 1.0e-3
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse TSEM NGLTS
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse Compute.Regrid.Steps 4.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Time.Step.Function Damped
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Reject.Neg.Upd.BDF 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math TS4.Sol.Update 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math TS4.Time.Step 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math NegErrCntrl 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math LocTrnErrCntrl 1
+------------------------------------------------------------------------------
+----------------------------------------------------------- pdbSetDouble -----
+pdbSetDouble Math dampBigUpdates 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math 2D UseTS4GeomMethod 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math 2D Reorder.Nodes None
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math 2D Reorder.Equations None
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math 2D Use.Interpolated.Geom.Coeff 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math diffuse 2D ILS.gmres.restart 40
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math diffuse 2D ILS.tolrel 1e-8
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math diffuse 2D ILS.ilut.tau 5e-05
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math diffuse 2D ILS.maxit 200
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math diffuse 2D ILS.recompute.ordering 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math diffuse 2D ILS.hpc.mode 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Flow 2D ILS.method sts2
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Flow 2D ILS.scaling diagsym
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Flow 2D ILS.nonsymmOrdering none
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Flow 2D ILS.gmres.restart 60
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math Flow 2D ILS.maxit 200
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Math flow 2D ILS.refine.sts 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Nitride Grid perp.add.dist 0.05e-4
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Gas Grid perp.add.dist 0.1e-4
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Oxide Grid perp.add.dist 2e-7
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Grid TS4Mesh DoSubAfterStep 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet InfoDefault 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Diffuse minT 500.0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Mechanics StressHistory 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet Mechanics EtchDepoRelax 0
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet ImplantData ResistSkip 1
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet ImplantData LeftBoundary Reflect
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet ImplantData RightBoundary Reflect
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet ImplantData BackBoundary Reflect
+------------------------------------------------------------------------------
+----------------------------------------------------------------- pdbSet -----
+pdbSet ImplantData FrontBoundary Reflect
+------------------------------------------------------------------------------
+------------------------------------------------------------------- grid -----
+grid set.min.normal.size= 0.150<um> set.normal.growth.ratio.2d= 2.00 set.max.neighbor.ratio= 1.00e+06 set.max.points= 10000000
+------------------------------------------------------------------------------
+
+Gas not found in structure, adding.
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: (not named), Type: Interface
+* Name: (not named), Type: Interface
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:20 2024
+                      Checked out at Wed Nov 20 13:08:20 2024
+
+Sentaurus Mesh thread count = 4
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  90 (tree) + 41 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (94 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+      90 points.
+     144 elements.
+       2 regions.
+Max. connectivity = 6 located at (5;6.6875)
+
+           sparallel: Returned at Wed Nov 20 13:08:20 2024
+
+SnMesh time: 0.029
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   15   7   4       4   4       4   7  44                                
+---------------------------------------------------------------------------------
+minAngle: 0.669313  maxAngle: 90
+nVerts = 90  nTris = 144  nMats = 2
+max connectivity (tris per node): 6
+bmin: 10 0
+bmax: -0.1 53.5
+min edgeLength: 0.078125  [near (0.117188 13.375)]
+min volume: 0.26123  max volume: 16.7188  Total volume: 535
+bbox  volume: 540.35
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Silicon_1  Total volume: 535
+Initializing sprocess...time: 9.0000e-03
+Interpolating...threads=4...elapsed time: 0.0000e+00
+---------------------------------------------------------------- deposit -----
+deposit type= "anisotropic" thickness= 0.0150<um> material= {Oxide}
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:20 2024
+                      Checked out at Wed Nov 20 13:08:20 2024
+
+MGoals thread count = 4
+Front move mechanism: 2D Analytical.
+MGoals time: 9.6471e-03
+           sparallel: Returned at Wed Nov 20 13:08:20 2024
+
+
+Remeshing to match geometry after deposit command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: (not named), Type: Interface
+* Name: (not named), Type: Interface
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:20 2024
+                      Checked out at Wed Nov 20 13:08:20 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  90 (tree) + 50 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (103 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+      99 points.
+     160 elements.
+       3 regions.
+Max. connectivity = 6 located at (5;6.6875)
+
+           sparallel: Returned at Wed Nov 20 13:08:20 2024
+
+SnMesh time: 0.047
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   17   7   3       3   3       3   7  47                                
+---------------------------------------------------------------------------------
+minAngle: 0.128514  maxAngle: 90
+nVerts = 99  nTris = 160  nMats = 3
+max connectivity (tris per node): 6
+bmin: 10 0
+bmax: -0.115001 53.5
+min edgeLength: 0.015  [near (-0.0075 20.0625)]
+min volume: 0.0501562  max volume: 16.7188  Total volume: 535.802
+bbox  volume: 541.153
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.8025
+Initializing sprocess...time: 0.022
+Interpolating...threads=4...elapsed time: 0.01
+---------------------------------------------------------------- deposit -----
+deposit type= "anisotropic" thickness= 0.150<um> material= {Nitride}
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:21 2024
+                      Checked out at Wed Nov 20 13:08:21 2024
+
+Front move mechanism: 2D Analytical.
+MGoals time: 0.013351
+           sparallel: Returned at Wed Nov 20 13:08:21 2024
+
+
+Remeshing to match geometry after deposit command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: (not named), Type: Interface
+* Name: (not named), Type: Interface
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:21 2024
+                      Checked out at Wed Nov 20 13:08:21 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  99 (tree) + 61 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (121 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+     117 points.
+     192 elements.
+       4 regions.
+Max. connectivity = 6 located at (5;6.6875)
+
+           sparallel: Returned at Wed Nov 20 13:08:21 2024
+
+SnMesh time: 0.033
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   19   6   3       3   3       3   6  50                                
+---------------------------------------------------------------------------------
+minAngle: 0.128514  maxAngle: 90
+nVerts = 117  nTris = 192  nMats = 4
+max connectivity (tris per node): 6
+bmin: 10 0
+bmax: -0.265015 53.5
+min edgeLength: 0.015  [near (-0.0075 53.5)]
+min volume: 0.0501562  max volume: 16.7188  Total volume: 543.828
+bbox  volume: 549.178
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.8025
+Initializing sprocess...time: 0.038
+Interpolating...threads=4...elapsed time: 0.02
+------------------------------------------------------------------ photo -----
+photo mask= "LOCOS" thickness= 0.500<um>
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:21 2024
+                      Checked out at Wed Nov 20 13:08:21 2024
+
+           sparallel: Returned at Wed Nov 20 13:08:21 2024
+
+MGoals time: 0.0183952
+
+Remeshing to match geometry after photo command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: (not named), Type: Interface
+* Name: (not named), Type: Interface
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:21 2024
+                      Checked out at Wed Nov 20 13:08:21 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  117 (tree) + 78 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (172 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+     168 points.
+     288 elements.
+       5 regions.
+Max. connectivity = 7 located at (5;13.375)
+
+           sparallel: Returned at Wed Nov 20 13:08:22 2024
+
+SnMesh time: 0.056
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   19   5   2   1   2   2   1   2   5  48  .                             
+---------------------------------------------------------------------------------
+minAngle: 0.128514  maxAngle: 104.79
+nVerts = 168  nTris = 288  nMats = 5
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -0.765 53.5
+min edgeLength: 0.015  [near (-0.0075 6.6875)]
+min volume: 0.0196875  max volume: 16.7188  Total volume: 559.828
+bbox  volume: 575.928
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.8025
+Initializing sprocess...time: 0.09
+Interpolating...threads=4...elapsed time: 0.03
+------------------------------------------------------------------- etch -----
+etch type= "anisotropic" thickness= 1.00<um> material= {Nitride Oxide}
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:22 2024
+                      Checked out at Wed Nov 20 13:08:22 2024
+
+Front move mechanism: 2D Analytical.
+           sparallel: Returned at Wed Nov 20 13:08:22 2024
+
+MGoals time: 0.0250258
+
+Remeshing to match geometry after etch command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: (not named), Type: Interface
+* Name: (not named), Type: Interface
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:22 2024
+                      Checked out at Wed Nov 20 13:08:22 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  117 (tree) + 76 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (164 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+     160 points.
+     276 elements.
+       5 regions.
+Max. connectivity = 7 located at (5;13.375)
+
+           sparallel: Returned at Wed Nov 20 13:08:22 2024
+
+SnMesh time: 0.052
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   17   5   2   1   2   2   1   2   5  44  .                             
+---------------------------------------------------------------------------------
+minAngle: 0.128514  maxAngle: 104.79
+nVerts = 160  nTris = 276  nMats = 5
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -0.765 53.5
+min edgeLength: 0.015  [near (-0.0075 40.125)]
+min volume: 0.0196875  max volume: 16.7188  Total volume: 556.28
+bbox  volume: 575.928
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.09
+Interpolating...threads=4...elapsed time: 0.05
+------------------------------------------------------------------ strip -----
+strip Photoresist
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:23 2024
+                      Checked out at Wed Nov 20 13:08:23 2024
+
+           sparallel: Returned at Wed Nov 20 13:08:23 2024
+
+MGoals time: 7.0150e-03
+
+Remeshing to match geometry after strip command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: (not named), Type: Interface
+* Name: (not named), Type: Interface
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:23 2024
+                      Checked out at Wed Nov 20 13:08:23 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  117 (tree) + 65 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (157 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+     153 points.
+     262 elements.
+       4 regions.
+Max. connectivity = 7 located at (5;13.375)
+
+           sparallel: Returned at Wed Nov 20 13:08:23 2024
+
+SnMesh time: 0.066
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   14   5   2   1   3   2   1   2   5  38  .                             
+---------------------------------------------------------------------------------
+minAngle: 0.128514  maxAngle: 104.79
+nVerts = 153  nTris = 262  nMats = 4
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -0.765 53.5
+min edgeLength: 0.015  [near (-0.0075 13.375)]
+min volume: 0.0196875  max volume: 16.7188  Total volume: 540.28
+bbox  volume: 575.928
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.048
+Interpolating...threads=4...elapsed time: 0.05
+-------------------------------------------------------------- refinebox -----
+refinebox clear
+------------------------------------------------------------------------------
+-------------------------------------------------------------- refinebox -----
+refinebox extrusion.min= -0.100<um> extrusion.max= 0.100<um> extend= 0.250<um> min= {-0.200<um> 8.75<um>} max= {0.150<um> 9.75<um>} xrefine= {0.0100<um>} yrefine= {0.100<um>} name= "LOCOS1"
+------------------------------------------------------------------------------
+-------------------------------------------------------------- refinebox -----
+refinebox extrusion.min= -0.100<um> extrusion.max= 0.100<um> extend= 0.250<um> min= {-0.200<um> 43.75<um>} max= {0.150<um> 44.75<um>} xrefine= {0.0100<um>} yrefine= {0.100<um>} name= "LOCOS2"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- grid -----
+grid remesh
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: LOCOS1, Type: Standard
+* Name: LOCOS2, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:25 2024
+                      Checked out at Wed Nov 20 13:08:25 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  2677 (tree) + 127 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (2721 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    2717 points.
+    5378 elements.
+       4 regions.
+Max. connectivity = 8 located at (-0.095625;26.75)
+
+           sparallel: Returned at Wed Nov 20 13:08:25 2024
+
+SnMesh time: 0.349
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %    1   9   1  .   .   .   .    1  10  11                                
+---------------------------------------------------------------------------------
+minAngle: 0.0642569  maxAngle: 94.4356
+nVerts = 2717  nTris = 5378  nMats = 4
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -0.765 53.5
+min edgeLength: 0.00976562  [near (0.151367 9.19531)]
+min volume: 0.000255108  max volume: 33.4375  Total volume: 540.28
+bbox  volume: 575.928
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.094
+Interpolating...threads=4...elapsed time: 0.03
+------------------------------------------------------------------- etch -----
+etch type= "anisotropic" thickness= 0.130<um> material= {Nitride}
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:26 2024
+                      Checked out at Wed Nov 20 13:08:26 2024
+
+Front move mechanism: 2D Analytical.
+           sparallel: Returned at Wed Nov 20 13:08:26 2024
+
+MGoals time: 0.156138
+
+Remeshing to match geometry after etch command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: LOCOS1, Type: Standard
+* Name: LOCOS2, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:26 2024
+                      Checked out at Wed Nov 20 13:08:26 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  2677 (tree) + 121 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (2721 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    2717 points.
+    5378 elements.
+       4 regions.
+Max. connectivity = 8 located at (-0.095625;26.75)
+
+           sparallel: Returned at Wed Nov 20 13:08:27 2024
+
+SnMesh time: 0.306
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %    1   9   1  .   .   .   .    1  10  11                                
+---------------------------------------------------------------------------------
+minAngle: 0.0642569  maxAngle: 94.4356
+nVerts = 2717  nTris = 5378  nMats = 4
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -0.765 53.5
+min edgeLength: 0.00976562  [near (0.151367 9.19531)]
+min volume: 0.000255108  max volume: 33.4375  Total volume: 536.12
+bbox  volume: 575.928
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.067
+Interpolating...threads=4...elapsed time: 0.03
+-------------------------------------------------------------- refinebox -----
+refinebox clear
+------------------------------------------------------------------------------
+icwb.create.mask layer.name= {NWELL PWELL} polarity= positive name= Active
+icwb.create.mask name= Active layer.name= NWELL PWELL  polarity= positive shift= default stretchypos= default stretchyneg= default stretchzpos= default stretchzneg= default reflecty= default reflectz= default save.to.tdr= default info= default help= 0 
+-------------------------------------------------------------- refinebox -----
+refinebox extrusion.min= -0.00100<um> extrusion.max= 1.50<um> mask= "Active" extend= 0.500<um> xrefine= {0.0200<um> 0.0500<um>} yrefine= {1.00<um>} name= "Vt"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- grid -----
+grid remesh
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:29 2024
+                      Checked out at Wed Nov 20 13:08:29 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4872 (tree) + 377 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5100 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5096 points.
+    9964 elements.
+       4 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+           sparallel: Returned at Wed Nov 20 13:08:29 2024
+
+SnMesh time: 0.624
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29   1   1  .   .   .   .    1   1  59      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.208834  maxAngle: 106.432
+nVerts = 5096  nTris = 9964  nMats = 4
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -0.765 53.5
+min edgeLength: 0.00304687  [near (-0.0134766 13.375)]
+min volume: 0.000178528  max volume: 16.7188  Total volume: 536.12
+bbox  volume: 575.928
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.15
+Interpolating...threads=4...elapsed time: 0.06
+------------------------------------------------------------------ photo -----
+photo mask= "nwell" thickness= 5.00<um>
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:30 2024
+                      Checked out at Wed Nov 20 13:08:30 2024
+
+           sparallel: Returned at Wed Nov 20 13:08:30 2024
+
+MGoals time: 0.199459
+
+Remeshing to match geometry after photo command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+           sparallel: Checking out at Wed Nov 20 13:08:30 2024
+                      Checked out at Wed Nov 20 13:08:30 2024
+
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 340 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5189 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5185 points.
+   10181 elements.
+       5 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+           sparallel: Returned at Wed Nov 20 13:08:30 2024
+
+SnMesh time: 0.603
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29   2   1  .    1   1  .    1   2  62  .   .                         
+---------------------------------------------------------------------------------
+minAngle: 0.340692  maxAngle: 106.432
+nVerts = 5185  nTris = 10181  nMats = 5
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.0049707  [near (-0.0125146 10.75)]
+min volume: 0.000291252  max volume: 16.7188  Total volume: 804.373
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.113
+Interpolating...threads=4...elapsed time: 0.11
+---------------------------------------------------------------- implant -----
+implant energy= 200.00<keV> dose= 8.50e+12<cm-2> tilt= 0.00e+00<degree> rotation= 0.00e+00<degree> Phosphorus
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+---------------------------------------------------------------- implant -----
+implant energy= 120.00<keV> dose= 6.00e+12<cm-2> tilt= 0.00e+00<degree> rotation= 0.00e+00<degree> Phosphorus
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+---------------------------------------------------------------- implant -----
+implant energy= 60.00<keV> dose= 7.00e+12<cm-2> tilt= 0.00e+00<degree> rotation= 0.00e+00<degree> Phosphorus
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+------------------------------------------------------------------ strip -----
+strip Photoresist
+------------------------------------------------------------------------------
+           sparallel: Checking out at Wed Nov 20 13:08:33 2024
+                      NA
+
+           sparallel: Returned at Wed Nov 20 13:08:33 2024
+
+[1m
+** Warning **
+[0msparallel: Not enough parallel licenses - proceeding in a serial mode !
+
+ ... continuing execution
+
+MGoals thread count = 1
+MGoals time: 0.0508351
+
+Remeshing to match geometry after strip command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+Sentaurus Mesh thread count = 1
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 329 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5171 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5167 points.
+   10147 elements.
+       4 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.878
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   28   1   1  .   .   .   .    1   1  58      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.340692  maxAngle: 106.432
+nVerts = 5167  nTris = 10147  nMats = 4
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.0049707  [near (-0.0125146 10.8672)]
+min volume: 0.000291252  max volume: 16.7188  Total volume: 536.12
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.105
+Interpolating...threads=4...elapsed time: 0.09
+------------------------------------------------------------------ photo -----
+photo mask= "pwell" thickness= 5.00<um>
+------------------------------------------------------------------------------
+Mask covers entire structure, skipping photo.
+---------------------------------------------------------------- implant -----
+implant energy= 150.00<keV> dose= 2.00e+12<cm-2> tilt= 0.00e+00<degree> rotation= 0.00e+00<degree> Boron
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+---------------------------------------------------------------- implant -----
+implant energy= 100.00<keV> dose= 5.00e+12<cm-2> tilt= 0.00e+00<degree> rotation= 0.00e+00<degree> Boron
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+---------------------------------------------------------------- implant -----
+implant energy= 40.00<keV> dose= 3.00e+13<cm-2> tilt= 0.00e+00<degree> Boron
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+------------------------------------------------------------------ strip -----
+strip Photoresist
+------------------------------------------------------------------------------
+MGoals time: 0.0197282
+
+Remeshing to match geometry after strip command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 329 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5171 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5167 points.
+   10147 elements.
+       4 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.645
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   28   1   1  .   .   .   .    1   1  58      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.340692  maxAngle: 106.432
+nVerts = 5167  nTris = 10147  nMats = 4
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.0049707  [near (-0.0125146 10.8672)]
+min volume: 0.000291252  max volume: 16.7188  Total volume: 536.12
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.08
+Interpolating...threads=4...elapsed time: 0.04
+------------------------------------------------------------------ strip -----
+strip Nitride
+------------------------------------------------------------------------------
+MGoals time: 0.019176
+
+Remeshing to match geometry after strip command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 286 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5130 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5126 points.
+   10065 elements.
+       3 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.869
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   28   1   1  .   .   .   .    1   1  58      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.340692  maxAngle: 106.432
+nVerts = 5126  nTris = 10065  nMats = 3
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.0049707  [near (-0.0125146 10.8672)]
+min volume: 0.000291252  max volume: 16.7188  Total volume: 535.48
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.48
+Initializing sprocess...time: 0.066
+Interpolating...threads=4...elapsed time: 0.04
+------------------------------------------------------------------- etch -----
+etch type= "anisotropic" thickness= 0.0150<um> material= {Oxide}
+------------------------------------------------------------------------------
+Front move mechanism: 2D Analytical.
+MGoals time: 0.218528
+
+Remeshing to match geometry after etch command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 241 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (4945 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    4941 points.
+    9695 elements.
+       2 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.521
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29      .   .   .   .   .    1      58      .                         
+---------------------------------------------------------------------------------
+minAngle: 1.33844  maxAngle: 106.432
+nVerts = 4941  nTris = 9695  nMats = 2
+max connectivity (tris per node): 7
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.0195312  [near (0.966797 16.7188)]
+min volume: 0.00816345  max volume: 16.7188  Total volume: 535
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Silicon_1  Total volume: 535
+Initializing sprocess...time: 0.051
+Interpolating...threads=4...elapsed time: 0.03
+---------------------------------------------------------------- deposit -----
+deposit type= "isotropic" thickness= 0.0200<um> material= {Oxide}
+------------------------------------------------------------------------------
+Attempting direct shape generation.
+Successful direct shape generation.
+MGoals time: 0.166071
+
+Remeshing to match geometry after deposit command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 306 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (4949 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    4945 points.
+    9701 elements.
+       3 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.662
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29      .   .   .   .   .    1      60      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.680527  maxAngle: 106.432
+nVerts = 4943  nTris = 9697  nMats = 3
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00992927  [near (-0.0149939 0.835938)]
+min volume: 0.00415012  max volume: 16.7188  Total volume: 536.068
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 1.06778
+Initializing sprocess...time: 0.059
+Interpolating...threads=4...elapsed time: 0.03
+---------------------------------------------------------------- deposit -----
+deposit type= "isotropic" thickness= 0.300<um> material= {Poly}
+------------------------------------------------------------------------------
+
+Attempting direct shape generation.
+Successful direct shape generation.
+MGoals time: 0.162291
+
+Remeshing to match geometry after deposit command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 371 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (4953 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    4949 points.
+    9707 elements.
+       4 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.524
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   30   1  .   .   .   .   .    1   1  62      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.241018  maxAngle: 106.432
+nVerts = 4945  nTris = 9699  nMats = 4
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00351645  [near (-0.0217168 53.5)]
+min volume: 0.00146976  max volume: 16.7188  Total volume: 552.117
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 1.06778
+Initializing sprocess...time: 0.096
+Interpolating...threads=4...elapsed time: 0.03
+icwb.create.mask layer.name= POLY name= POLY polarity= negative
+icwb.create.mask name= POLY layer.name= POLY  polarity= negative shift= default stretchypos= default stretchyneg= default stretchzpos= default stretchzneg= default reflecty= default reflectz= default save.to.tdr= default info= default help= 0 
+------------------------------------------------------------------ photo -----
+photo mask= "POLY" thickness= 0.200<um>
+------------------------------------------------------------------------------
+MGoals time: 0.345329
+
+Remeshing to match geometry after photo command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 380 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5111 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5107 points.
+   10023 elements.
+       5 regions.
+Max. connectivity = 8 located at (-1.28375;25.0781)
+
+SnMesh time: 0.682
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29   2  .   .   .   .   .    1   2  62      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.241018  maxAngle: 106.432
+nVerts = 5096  nTris = 10001  nMats = 5
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00351645  [near (-0.0217168 53.5)]
+min volume: 0.00081451  max volume: 16.7188  Total volume: 552.518
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Photoresist_1  Total volume: 0.399091
+Initializing sprocess...time: 0.105
+Interpolating...threads=4...elapsed time: 0.04
+------------------------------------------------------------------- etch -----
+etch type= "anisotropic" thickness= 1.00<um> material= {Poly}
+------------------------------------------------------------------------------
+Front move mechanism: 2D Analytical.
+MGoals time: 0.177111
+
+Remeshing to match geometry after etch command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 327 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5109 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5105 points.
+   10021 elements.
+       5 regions.
+Max. connectivity = 8 located at (-1.28375;25.0781)
+
+SnMesh time: 0.508
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29   1  .   .   .   .   .    1   1  59      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.680527  maxAngle: 106.432
+nVerts = 5094  nTris = 9999  nMats = 5
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00992927  [near (-0.0149939 0.835938)]
+min volume: 0.00081451  max volume: 16.7188  Total volume: 537.068
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Photoresist_1  Total volume: 0.398515
+Initializing sprocess...time: 0.102
+Interpolating...threads=4...elapsed time: 0.05
+------------------------------------------------------------------ strip -----
+strip Photoresist
+------------------------------------------------------------------------------
+MGoals time: 0.017489
+
+Remeshing to match geometry after strip command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 319 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5094 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5090 points.
+    9992 elements.
+       4 regions.
+Max. connectivity = 7 located at (5;3.34375)
+
+SnMesh time: 0.771
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   29   1  .   .   .   .   .    1   1  59      .                         
+---------------------------------------------------------------------------------
+minAngle: 0.680527  maxAngle: 106.432
+nVerts = 5086  nTris = 9984  nMats = 4
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00992927  [near (-0.0149939 27.75)]
+min volume: 0.00081451  max volume: 16.7188  Total volume: 536.671
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: PolySilicon_1  Total volume: 0.600822
+Initializing sprocess...time: 0.087
+Interpolating...threads=4...elapsed time: 0.06
+------------------------------------------------------------------- etch -----
+etch type= "anisotropic" thickness= 0.0200<um> material= {Oxide}
+------------------------------------------------------------------------------
+Front move mechanism: 2D Analytical.
+Repaired Oxide_1 surface
+Repaired Gas_1 surface
+MGoals time: 90.8313
+
+Remeshing to match geometry after etch command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  4934 (tree) + 262 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (5493 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    5489 points.
+   10791 elements.
+       4 regions.
+Max. connectivity = 9 located at (1.875;25.9141)
+
+SnMesh time: 0.558
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   26   2   1   1   1  .    1   1   2  55      .       .   .             
+---------------------------------------------------------------------------------
+minAngle: 0.687383  maxAngle: 141.963
+nVerts = 5489  nTris = 10791  nMats = 4
+max connectivity (tris per node): 9
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00170862  [near (-0.000854312 25.75)]
+min volume: 2.31864e-06  max volume: 16.7188  Total volume: 535.641
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.04012
+Initializing sprocess...time: 0.089
+Interpolating...threads=4...elapsed time: 0.05
+-------------------------------------------------------------- refinebox -----
+refinebox extrusion.min= -0.100<um> extrusion.max= 0.100<um> extend= 0.250<um> min= {-0.400<um> 24.50<um>} max= {0.00e+00<um> 29.00<um>} xrefine= {0.0300<um>} yrefine= {0.333<um>} name= "polygate"
+------------------------------------------------------------------------------
+------------------------------------------------------------------- grid -----
+grid remesh
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+* Name: polygate, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  6750 (tree) + 321 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (7098 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    7094 points.
+   13996 elements.
+       4 regions.
+Max. connectivity = 8 located at (-0.481406;25.7051)
+
+SnMesh time: 0.918
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   18   8   1   1  .   .    1   1   8  46      .       .   .   .         
+---------------------------------------------------------------------------------
+minAngle: 1.33844  maxAngle: 154.903
+nVerts = 7086  nTris = 13980  nMats = 4
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00170862  [near (-0.000854312 25.75)]
+min volume: 2.33946e-06  max volume: 16.7188  Total volume: 535.641
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.0401195
+Initializing sprocess...time: 0.139
+Interpolating...threads=4...elapsed time: 0.05
+icwb.create.mask layer.name= NACTIVE name= NMOSSD polarity= positive
+icwb.create.mask name= NMOSSD layer.name= NACTIVE  polarity= positive shift= default stretchypos= default stretchyneg= default stretchzpos= default stretchzneg= default reflecty= default reflectz= default save.to.tdr= default info= default help= 0 
+------------------------------------------------------------------ photo -----
+photo mask= "NMOSSD" thickness= 0.500<um>
+------------------------------------------------------------------------------
+MGoals time: 0.38354
+
+Remeshing to match geometry after photo command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+* Name: polygate, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  6750 (tree) + 348 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (7261 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    7257 points.
+   14320 elements.
+       6 regions.
+Max. connectivity = 8 located at (-0.481406;25.7051)
+
+SnMesh time: 0.761
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   18   8   1   1  .   .    1   1   8  47  .   .       .   .   .         
+---------------------------------------------------------------------------------
+minAngle: 0.687383  maxAngle: 154.903
+nVerts = 7249  nTris = 14304  nMats = 6
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00170862  [near (-0.000854312 25.75)]
+min volume: 2.33946e-06  max volume: 16.7188  Total volume: 543.44
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.0401195
+Initializing sprocess...time: 0.142
+Interpolating...threads=4...elapsed time: 0.1
+---------------------------------------------------------------- implant -----
+implant energy= 25.00<keV> dose= 4.60e+15<cm-2> tilt= 0.00e+00<degree> Phosphorus
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+------------------------------------------------------------------ strip -----
+strip Photoresist
+------------------------------------------------------------------------------
+MGoals time: 0.0372961
+
+Remeshing to match geometry after strip command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+* Name: polygate, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  6750 (tree) + 321 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (7098 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    7094 points.
+   13996 elements.
+       4 regions.
+Max. connectivity = 8 located at (-0.481406;25.7051)
+
+SnMesh time: 0.742
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   18   8   1   1  .   .    1   1   8  46      .       .   .   .         
+---------------------------------------------------------------------------------
+minAngle: 1.33844  maxAngle: 154.903
+nVerts = 7086  nTris = 13980  nMats = 4
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00170862  [near (-0.000854312 25.75)]
+min volume: 2.33946e-06  max volume: 16.7188  Total volume: 535.641
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.0401195
+Initializing sprocess...time: 0.107
+Interpolating...threads=4...elapsed time: 0.08
+icwb.create.mask layer.name= PACTIVE name= PMOSSD polarity= positive
+icwb.create.mask name= PMOSSD layer.name= PACTIVE  polarity= positive shift= default stretchypos= default stretchyneg= default stretchzpos= default stretchzneg= default reflecty= default reflectz= default save.to.tdr= default info= default help= 0 
+------------------------------------------------------------------ photo -----
+photo mask= "PMOSSD" thickness= 0.500<um>
+------------------------------------------------------------------------------
+MGoals time: 0.221075
+
+Remeshing to match geometry after photo command ...
+------------------------------------------------------------------------------
+Refinement Boxes:
+* Name: Vt, Type: Standard
+* Name: polygate, Type: Standard
+------------------------------------------------------------------------------
+Generating SnMesh mesh... 
+** Generating 2d grid **
+
+Creating binary tree...done.
+Imprinting binary tree on the boundary...done.
+Optimizing boundary nodes...done.
+
+Number of vertices after binary tree generation : 
+  6750 (tree) + 358 (boundary)
+
+** Delaunizing the mesh **
+
+Creating delaunizer input...done.
+Solving edges...done 
+Optimizing elements...done. (7169 vertices)
+Fixing diagonals...done.
+
+The final mesh has: 
+    7165 points.
+   14136 elements.
+       5 regions.
+Max. connectivity = 8 located at (-0.481406;25.7051)
+
+SnMesh time: 0.713
+
+========================  tri-grid quality (Gas excluded)  =======================
+    0  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180
+ %   19  11   1   1   1  .    1   1  11  52  .   .   .   .   .   .         
+---------------------------------------------------------------------------------
+minAngle: 0.687383  maxAngle: 154.903
+nVerts = 7157  nTris = 14120  nMats = 5
+max connectivity (tris per node): 8
+bmin: 10 0
+bmax: -5.135 53.5
+min edgeLength: 0.00170862  [near (-0.000854312 25.75)]
+min volume: 2.33946e-06  max volume: 16.7188  Total volume: 578.92
+bbox  volume: 809.723
+Are all boundaries on bbox? true
+=================================================================================
+
+Smallest region: Oxide_1  Total volume: 0.0401195
+Initializing sprocess...time: 0.128
+Interpolating...threads=4...elapsed time: 0.1
+---------------------------------------------------------------- implant -----
+implant energy= 10.00<keV> dose= 3.80e+15<cm-2> tilt= 0.00e+00<degree> Boron
+------------------------------------------------------------------------------
+Skipping implant - fast mode
+---------------------------------------------------------------- implant -----
+implant energy= 10.00<keV> dose= 3.80e+15<cm-2> tilt= 0.00e+00<degree> Boron
+------------------------------------------------------------------------------
+Skipping implant - fast mode

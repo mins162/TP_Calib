@@ -1,0 +1,204 @@
+# Copyright (C) 1994-2017 Synopsys Inc.
+# swbtree vcurrent, TP_Calib
+
+# --- simulation flow
+sprocess sprocess "" {}
+sprocess Dev "PMOS" {PMOS NMOS}
+sprocess Lg "10" {10 20}
+sprocess Tox "0.0187" {0.0187}
+IdVg sdevice "" {}
+IdVg Mode "lin" {lin sat inv3 inv6 inv4 inv5 satT0}
+IdVg Qf "1e10" {1e10 5e10 1e11 2e11 3e11 5e11 1e12 1.0e12 1.2e12 1.21e12}
+IdVg Dit "0" {0 5e11 1e12 2e12 1.6e12 1.5e12}
+IdVg Mob "0" {0 1.0 0.5 0.15 0.25}
+IdVg Temp "303.15" {303.15 323.15 343.15 363.15 383.15 403.15 423.15 373.15 413.15}
+# --- variables
+# --- scenarios and parameter specs
+scenario default Dev ""
+scenario default Lg ""
+scenario default Tox ""
+scenario default Mode ""
+scenario default Qf ""
+scenario default Dit ""
+scenario default Mob ""
+scenario default Temp ""
+# --- simulation tree
+0 1 0 {} {default} 0
+1 2 1 {PMOS} {default} 0
+2 3 2 {10} {default} 0
+3 4 3 {0.0187} {default} 0
+4 5 4 {} {default} 0
+5 6 5 {lin} {default} 0
+6 7 6 {1e10} {default} 0
+7 8 7 {0} {default} 0
+8 9 8 {0} {default} 0
+9 10 9 {303.15} {default} 0
+6 11 6 {5e10} {default} 0
+7 12 11 {0} {default} 0
+8 13 12 {0} {default} 0
+9 14 13 {303.15} {default} 0
+6 15 6 {1e11} {default} 0
+7 16 15 {0} {default} 0
+8 17 16 {0} {default} 0
+9 18 17 {303.15} {default} 0
+6 19 6 {2e11} {default} 0
+7 20 19 {0} {default} 0
+8 21 20 {0} {default} 0
+9 22 21 {303.15} {default} 0
+6 23 6 {3e11} {default} 0
+7 24 23 {0} {default} 0
+8 25 24 {0} {default} 0
+9 26 25 {303.15} {default} 0
+6 27 6 {5e11} {default} 0
+7 28 27 {0} {default} 0
+8 29 28 {0} {default} 0
+9 30 29 {303.15} {default} 0
+2 31 2 {20} {default} 0
+3 32 31 {0.0187} {default} 0
+4 33 32 {} {default} 0
+5 34 33 {sat} {default} 0
+6 35 34 {1e10} {default} 0
+7 36 35 {0} {default} 0
+8 37 36 {0} {default} 0
+9 38 37 {303.15} {default} 0
+1 39 1 {NMOS} {default} 0
+2 40 39 {10} {default} 0
+3 41 40 {0.0187} {default} 0
+4 42 41 {} {default} 0
+5 43 42 {lin} {default} 0
+6 44 43 {1e10} {default} 0
+7 45 44 {0} {default} 0
+8 46 45 {0} {default} 0
+9 47 46 {303.15} {default} 0
+2 48 39 {20} {default} 0
+3 49 48 {0.0187} {default} 0
+4 50 49 {} {default} 0
+5 51 50 {sat} {default} 0
+6 52 51 {1e10} {default} 0
+7 53 52 {0} {default} 0
+8 54 53 {0} {default} 0
+9 55 54 {303.15} {default} 0
+7 56 7 {5e11} {default} 0
+8 57 56 {0} {default} 0
+9 58 57 {303.15} {default} 0
+7 59 7 {1e12} {default} 0
+8 60 59 {0} {default} 0
+9 61 60 {303.15} {default} 0
+7 62 7 {2e12} {default} 0
+8 63 62 {0} {default} 0
+9 64 63 {303.15} {default} 0
+6 65 6 {1e12} {default} 0
+7 66 65 {0} {default} 0
+8 67 66 {0} {default} 0
+9 68 67 {303.15} {default} 0
+6 69 6 {1.0e12} {default} 0
+7 70 69 {1.6e12} {default} 0
+8 71 70 {1.0} {default} 0
+9 72 71 {303.15} {default} 0
+8 73 70 {0.5} {default} 0
+9 74 73 {303.15} {default} 0
+6 75 6 {1.2e12} {default} 0
+7 76 75 {1.6e12} {default} 0
+8 77 76 {1.0} {default} 0
+9 78 77 {303.15} {default} 0
+8 79 76 {0.5} {default} 0
+9 80 79 {303.15} {default} 0
+6 81 6 {1.21e12} {default} 0
+7 82 81 {1.5e12} {default} 0
+8 83 82 {0.15} {default} 0
+9 84 83 {303.15} {default} 0
+8 85 82 {0.25} {default} 0
+9 86 85 {303.15} {default} 0
+6 87 43 {1.21e12} {default} 0
+7 88 87 {1.5e12} {default} 0
+8 89 88 {0.15} {default} 0
+9 90 89 {303.15} {default} 0
+6 91 34 {1.21e12} {default} 0
+7 92 91 {1.5e12} {default} 0
+8 93 92 {0.15} {default} 0
+9 94 93 {303.15} {default} 0
+9 95 93 {323.15} {default} 0
+9 96 93 {343.15} {default} 0
+9 97 93 {363.15} {default} 0
+9 98 93 {383.15} {default} 0
+9 99 93 {403.15} {default} 0
+9 100 93 {423.15} {default} 0
+6 101 51 {1.21e12} {default} 0
+7 102 101 {1.5e12} {default} 0
+8 103 102 {0.15} {default} 0
+9 104 103 {303.15} {default} 0
+9 105 103 {323.15} {default} 0
+9 106 103 {343.15} {default} 0
+9 107 103 {363.15} {default} 0
+9 108 103 {383.15} {default} 0
+9 109 103 {403.15} {default} 0
+9 110 103 {423.15} {default} 0
+9 111 83 {373.15} {default} 0
+9 112 83 {413.15} {default} 0
+5 113 33 {inv3} {default} 0
+6 114 113 {1.21e12} {default} 0
+7 115 114 {1.5e12} {default} 0
+8 116 115 {0.15} {default} 0
+9 117 116 {303.15} {default} 0
+9 118 116 {423.15} {default} 0
+9 119 116 {343.15} {default} 0
+9 120 116 {383.15} {default} 0
+9 121 116 {323.15} {default} 0
+9 122 116 {363.15} {default} 0
+9 123 116 {403.15} {default} 0
+5 124 33 {inv6} {default} 0
+6 125 124 {1.21e12} {default} 0
+7 126 125 {1.5e12} {default} 0
+8 127 126 {0.15} {default} 0
+9 128 127 {303.15} {default} 0
+9 129 127 {423.15} {default} 0
+9 130 127 {343.15} {default} 0
+9 131 127 {383.15} {default} 0
+9 132 127 {323.15} {default} 0
+9 133 127 {363.15} {default} 0
+9 134 127 {403.15} {default} 0
+5 135 33 {inv4} {default} 0
+6 136 135 {1.21e12} {default} 0
+7 137 136 {1.5e12} {default} 0
+8 138 137 {0.15} {default} 0
+9 139 138 {303.15} {default} 0
+9 140 138 {423.15} {default} 0
+9 141 138 {343.15} {default} 0
+9 142 138 {383.15} {default} 0
+9 143 138 {323.15} {default} 0
+9 144 138 {363.15} {default} 0
+9 145 138 {403.15} {default} 0
+5 146 33 {inv5} {default} 0
+6 147 146 {1.21e12} {default} 0
+7 148 147 {1.5e12} {default} 0
+8 149 148 {0.15} {default} 0
+9 150 149 {303.15} {default} 0
+9 151 149 {423.15} {default} 0
+9 152 149 {343.15} {default} 0
+9 153 149 {383.15} {default} 0
+9 154 149 {323.15} {default} 0
+9 155 149 {363.15} {default} 0
+9 156 149 {403.15} {default} 0
+5 157 33 {satT0} {default} 0
+6 158 157 {1.21e12} {default} 0
+7 159 158 {1.5e12} {default} 0
+8 160 159 {0.15} {default} 0
+9 161 160 {303.15} {default} 0
+9 162 160 {323.15} {default} 0
+9 163 160 {343.15} {default} 0
+9 164 160 {363.15} {default} 0
+9 165 160 {383.15} {default} 0
+9 166 160 {403.15} {default} 0
+9 167 160 {423.15} {default} 0
+5 168 50 {satT0} {default} 0
+6 169 168 {1.21e12} {default} 0
+7 170 169 {1.5e12} {default} 0
+8 171 170 {0.15} {default} 0
+9 172 171 {303.15} {default} 0
+9 173 171 {323.15} {default} 0
+9 174 171 {343.15} {default} 0
+9 175 171 {363.15} {default} 0
+9 176 171 {383.15} {default} 0
+9 177 171 {403.15} {default} 0
+9 178 171 {423.15} {default} 0
+

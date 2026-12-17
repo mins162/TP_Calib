@@ -1,0 +1,207 @@
+15:28:15 Dec 15 2026 <TP_Calib> submitted to the batch system
+15:28:16 Dec 15 2026     job 4 <sprocess> started on host 'localhost': "sprocess -u n4_fps.cmd"
+15:36:22 Dec 15 2026 +++ job 4 <sprocess> done: exit(0)
+15:36:23 Dec 15 2026     job 10 <sdevice> started on host 'localhost': "sdevice --xml pp10_des.cmd"
+15:36:27 Dec 15 2026 --- job 10 <sdevice> exited abnormally: exit()
+15:36:28 Dec 15 2026     job 14 <sdevice> started on host 'localhost': "sdevice --xml pp14_des.cmd"
+15:36:32 Dec 15 2026 --- job 14 <sdevice> exited abnormally: exit()
+15:36:33 Dec 15 2026     job 18 <sdevice> started on host 'localhost': "sdevice --xml pp18_des.cmd"
+15:36:38 Dec 15 2026 --- job 18 <sdevice> exited abnormally: exit()
+15:36:39 Dec 15 2026     job 22 <sdevice> started on host 'localhost': "sdevice --xml pp22_des.cmd"
+15:36:43 Dec 15 2026 --- job 22 <sdevice> exited abnormally: exit()
+15:36:44 Dec 15 2026     job 26 <sdevice> started on host 'localhost': "sdevice --xml pp26_des.cmd"
+15:36:48 Dec 15 2026 --- job 26 <sdevice> exited abnormally: exit()
+15:36:49 Dec 15 2026     job 30 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp30_des.cmd"
+15:36:53 Dec 15 2026 --- job 30 <sdevice> exited abnormally: exit()
+15:36:55 Dec 15 2026 <TP_Calib> failed
+15:40:17 Dec 15 2026 <TP_Calib> submitted to the batch system
+15:40:17 Dec 15 2026     job 4 <sprocess> started on host 'localhost': "sprocess -u n4_fps.cmd"
+15:50:03 Dec 15 2026 +++ job 4 <sprocess> done: exit(0)
+15:50:04 Dec 15 2026     job 10 <sdevice> started on host 'localhost': "sdevice --xml pp10_des.cmd"
+15:50:09 Dec 15 2026 --- job 10 <sdevice> exited abnormally: exit()
+15:50:10 Dec 15 2026     job 14 <sdevice> started on host 'localhost': "sdevice --xml pp14_des.cmd"
+15:50:15 Dec 15 2026 --- job 14 <sdevice> exited abnormally: exit()
+15:50:16 Dec 15 2026     job 18 <sdevice> started on host 'localhost': "sdevice --xml pp18_des.cmd"
+15:50:20 Dec 15 2026 --- job 18 <sdevice> exited abnormally: exit()
+15:50:21 Dec 15 2026     job 22 <sdevice> started on host 'localhost': "sdevice --xml pp22_des.cmd"
+15:50:25 Dec 15 2026 --- job 22 <sdevice> exited abnormally: exit()
+15:50:26 Dec 15 2026     job 26 <sdevice> started on host 'localhost': "sdevice --xml pp26_des.cmd"
+15:50:32 Dec 15 2026 --- job 26 <sdevice> exited abnormally: exit()
+15:50:33 Dec 15 2026     job 30 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp30_des.cmd"
+15:50:38 Dec 15 2026 --- job 30 <sdevice> exited abnormally: exit()
+15:50:40 Dec 15 2026 <TP_Calib> failed
+16:01:39 Dec 15 2026 <TP_Calib> submitted to the batch system
+16:01:40 Dec 15 2026     job 4 <sprocess> started on host 'localhost': "sprocess -u n4_fps.cmd"
+16:09:08 Dec 15 2026 +++ job 4 <sprocess> done: exit(0)
+16:09:10 Dec 15 2026     job 32 <sprocess> started on host 'localhost': "sprocess -u n32_fps.cmd"
+16:20:12 Dec 15 2026 +++ job 32 <sprocess> done: exit(0)
+16:20:14 Dec 15 2026     job 41 <sprocess> started on host 'localhost': "sprocess -u n41_fps.cmd"
+16:25:10 Dec 15 2026 +++ job 41 <sprocess> done: exit(0)
+16:25:11 Dec 15 2026     job 49 <sprocess> started on host 'localhost': "sprocess -u n49_fps.cmd"
+16:34:24 Dec 15 2026 +++ job 49 <sprocess> done: exit(0)
+16:34:25 Dec 15 2026     job 10 <sdevice> started on host 'localhost': "sdevice --xml pp10_des.cmd"
+16:34:29 Dec 15 2026 --- job 10 <sdevice> exited abnormally: exit()
+16:34:30 Dec 15 2026     job 14 <sdevice> started on host 'localhost': "sdevice --xml pp14_des.cmd"
+16:34:34 Dec 15 2026 --- job 14 <sdevice> exited abnormally: exit()
+16:34:35 Dec 15 2026     job 18 <sdevice> started on host 'localhost': "sdevice --xml pp18_des.cmd"
+16:34:39 Dec 15 2026 --- job 18 <sdevice> exited abnormally: exit()
+16:34:40 Dec 15 2026     job 22 <sdevice> started on host 'localhost': "sdevice --xml pp22_des.cmd"
+16:34:44 Dec 15 2026 --- job 22 <sdevice> exited abnormally: exit()
+16:34:45 Dec 15 2026     job 26 <sdevice> started on host 'localhost': "sdevice --xml pp26_des.cmd"
+16:34:49 Dec 15 2026 --- job 26 <sdevice> exited abnormally: exit()
+16:34:50 Dec 15 2026     job 30 <sdevice> started on host 'localhost': "sdevice --xml pp30_des.cmd"
+16:34:54 Dec 15 2026 --- job 30 <sdevice> exited abnormally: exit()
+16:34:55 Dec 15 2026     job 38 <sdevice> started on host 'localhost': "sdevice --xml pp38_des.cmd"
+16:34:59 Dec 15 2026 --- job 38 <sdevice> exited abnormally: exit()
+16:35:00 Dec 15 2026     job 47 <sdevice> started on host 'localhost': "sdevice --xml pp47_des.cmd"
+16:39:24 Dec 15 2026 +++ job 47 <sdevice> done: exit(0)
+16:39:25 Dec 15 2026     job 55 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp55_des.cmd"
+16:48:37 Dec 15 2026 +++ job 55 <sdevice> done: exit(0)
+16:48:38 Dec 15 2026     job 4 <sprocess> started on host 'localhost': "sprocess -u n4_fps.cmd"
+16:55:28 Dec 15 2026 +++ job 4 <sprocess> done: exit(0)
+16:55:29 Dec 15 2026     job 32 <sprocess> started on host 'localhost': "sprocess -u n32_fps.cmd"
+17:08:03 Dec 15 2026 +++ job 32 <sprocess> done: exit(0)
+17:08:04 Dec 15 2026     job 10 <sdevice> started on host 'localhost': "sdevice --xml pp10_des.cmd"
+17:12:56 Dec 15 2026 +++ job 10 <sdevice> done: exit(0)
+17:12:57 Dec 15 2026     job 14 <sdevice> started on host 'localhost': "sdevice --xml pp14_des.cmd"
+17:16:04 Dec 15 2026 <TP_Calib> aborted
+17:18:50 Dec 15 2026 <TP_Calib> submitted to the batch system
+17:18:50 Dec 15 2026     job 58 <sdevice> started on host 'localhost': "sdevice --xml pp58_des.cmd"
+17:23:39 Dec 15 2026 +++ job 58 <sdevice> done: exit(0)
+17:23:40 Dec 15 2026     job 61 <sdevice> started on host 'localhost': "sdevice --xml pp61_des.cmd"
+17:28:34 Dec 15 2026 +++ job 61 <sdevice> done: exit(0)
+17:28:35 Dec 15 2026     job 64 <sdevice> started on host 'localhost': "sdevice --xml pp64_des.cmd"
+17:33:28 Dec 15 2026 +++ job 64 <sdevice> done: exit(0)
+17:33:29 Dec 15 2026     job 68 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp68_des.cmd"
+17:38:20 Dec 15 2026 +++ job 68 <sdevice> done: exit(0)
+17:38:22 Dec 15 2026 <TP_Calib> done (1172 sec)
+17:39:12 Dec 15 2026 <TP_Calib> submitted to the batch system
+17:39:13 Dec 15 2026     job 72 <sdevice> started on host 'localhost': "sdevice --xml pp72_des.cmd"
+17:44:08 Dec 15 2026 +++ job 72 <sdevice> done: exit(0)
+17:44:09 Dec 15 2026     job 74 <sdevice> started on host 'localhost': "sdevice --xml pp74_des.cmd"
+17:48:57 Dec 15 2026 +++ job 74 <sdevice> done: exit(0)
+17:48:58 Dec 15 2026     job 78 <sdevice> started on host 'localhost': "sdevice --xml pp78_des.cmd"
+17:53:49 Dec 15 2026 +++ job 78 <sdevice> done: exit(0)
+17:53:50 Dec 15 2026     job 80 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp80_des.cmd"
+17:58:35 Dec 15 2026 +++ job 80 <sdevice> done: exit(0)
+17:58:37 Dec 15 2026 <TP_Calib> done (1165 sec)
+20:23:30 Dec 15 2026 <TP_Calib> submitted to the batch system
+20:23:31 Dec 15 2026     job 84 <sdevice> started on host 'localhost': "sdevice --xml pp84_des.cmd"
+20:38:45 Dec 15 2026 +++ job 84 <sdevice> done: exit(0)
+20:38:47 Dec 15 2026     job 86 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp86_des.cmd"
+20:42:27 Dec 15 2026 <TP_Calib> aborted: aborted
+20:43:26 Dec 15 2026 <TP_Calib> submitted to the batch system
+20:43:29 Dec 15 2026     job 90 <sdevice> started on host 'localhost': "sdevice --xml pp90_des.cmd"
+20:57:37 Dec 15 2026 +++ job 90 <sdevice> done: exit(0)
+20:57:39 Dec 15 2026     job 94 <sdevice> started on host 'localhost': "sdevice --xml pp94_des.cmd"
+20:57:42 Dec 15 2026 --- job 94 <sdevice> exited abnormally: exit()
+20:57:44 Dec 15 2026     job 95 <sdevice> started on host 'localhost': "sdevice --xml pp95_des.cmd"
+20:57:47 Dec 15 2026 --- job 95 <sdevice> exited abnormally: exit()
+20:57:49 Dec 15 2026     job 96 <sdevice> started on host 'localhost': "sdevice --xml pp96_des.cmd"
+20:57:52 Dec 15 2026 --- job 96 <sdevice> exited abnormally: exit()
+20:57:54 Dec 15 2026     job 97 <sdevice> started on host 'localhost': "sdevice --xml pp97_des.cmd"
+20:57:54 Dec 15 2026 --- job 97 <sdevice> exited abnormally: exit()
+20:57:56 Dec 15 2026     job 98 <sdevice> started on host 'localhost': "sdevice --xml pp98_des.cmd"
+20:57:56 Dec 15 2026 --- job 98 <sdevice> exited abnormally: exit()
+20:57:58 Dec 15 2026     job 99 <sdevice> started on host 'localhost': "sdevice --xml pp99_des.cmd"
+20:57:58 Dec 15 2026 --- job 99 <sdevice> exited abnormally: exit()
+20:58:00 Dec 15 2026     job 100 <sdevice> started on host 'localhost': "sdevice --xml pp100_des.cmd"
+20:58:00 Dec 15 2026 --- job 100 <sdevice> exited abnormally: exit()
+20:58:02 Dec 15 2026     job 104 <sdevice> started on host 'localhost': "sdevice --xml pp104_des.cmd"
+20:58:02 Dec 15 2026 --- job 104 <sdevice> exited abnormally: exit()
+20:58:04 Dec 15 2026     job 105 <sdevice> started on host 'localhost': "sdevice --xml pp105_des.cmd"
+20:58:04 Dec 15 2026 --- job 105 <sdevice> exited abnormally: exit()
+20:58:06 Dec 15 2026     job 106 <sdevice> started on host 'localhost': "sdevice --xml pp106_des.cmd"
+20:58:06 Dec 15 2026 --- job 106 <sdevice> exited abnormally: exit()
+20:58:08 Dec 15 2026     job 107 <sdevice> started on host 'localhost': "sdevice --xml pp107_des.cmd"
+20:58:08 Dec 15 2026 --- job 107 <sdevice> exited abnormally: exit()
+20:58:10 Dec 15 2026     job 108 <sdevice> started on host 'localhost': "sdevice --xml pp108_des.cmd"
+20:58:10 Dec 15 2026 --- job 108 <sdevice> exited abnormally: exit()
+20:58:12 Dec 15 2026     job 109 <sdevice> started on host 'localhost': "sdevice --xml pp109_des.cmd"
+20:58:12 Dec 15 2026 --- job 109 <sdevice> exited abnormally: exit()
+20:58:14 Dec 15 2026     job 110 <sdevice> started on host 'localhost': "sdevice --xml pp110_des.cmd"
+20:58:14 Dec 15 2026 --- job 110 <sdevice> exited abnormally: exit()
+20:58:16 Dec 15 2026     job 111 <sdevice> started on host 'localhost': "sdevice --xml pp111_des.cmd"
+20:58:16 Dec 15 2026 --- job 111 <sdevice> exited abnormally: exit()
+20:58:18 Dec 15 2026     job 112 <sdevice> started on host 'localhost': "sdevice --max_threads 4  --xml pp112_des.cmd"
+20:58:18 Dec 15 2026 --- job 112 <sdevice> exited abnormally: exit()
+20:58:21 Dec 15 2026 <TP_Calib> failed
+21:02:46 Dec 15 2026 <TP_Calib> submitted to the batch system
+21:02:47 Dec 15 2026 <TP_Calib> failed: couldn't evaluate 'all94 + 117 + 104 + 128 + 100 + 110 + 118 + 129 + 111 + 112 + 97 + 107 + 139 + 140 + 150 + 151 + 95 + 105 + 96 + 106 + 98 + 108 + 99 + 109 + 119 + 120 + 121 + 122 + 123 + 130 + 131 + 132 + 133 + 134 + 141 + 142 + 143 + 144 + 145 + 152 + 153 + 154 + 155 + 156': invalid identifier 'all94': should be [all | <scenario> | <tool label> | <node number>]
+21:03:35 Dec 15 2026 <TP_Calib> submitted to the batch system
+21:03:36 Dec 15 2026 <TP_Calib> done (1 sec)
+21:10:46 Dec 15 2026 <TP_Calib> submitted to the batch system
+21:10:49 Dec 15 2026     job 94 <sdevice> started on host 'localhost': "sdevice --xml pp94_des.cmd"
+21:49:50 Dec 15 2026 <TP_Calib> aborted: aborted
+21:52:34 Dec 15 2026 <TP_Calib> submitted to the batch system
+21:52:36 Dec 15 2026     job 94 <sdevice> started on host 'localhost': "sdevice --xml pp94_des.cmd"
+22:11:25 Dec 15 2026 <TP_Calib> aborted: aborted
+22:12:03 Dec 15 2026 <TP_Calib> submitted to the batch system
+22:12:05 Dec 15 2026     job 95 <sdevice> started on host 'localhost': "sdevice --xml pp95_des.cmd"
+22:16:25 Dec 15 2026 --- job 95 <sdevice> exited abnormally: exit()
+22:16:26 Dec 15 2026     job 96 <sdevice> started on host 'localhost': "sdevice --xml pp96_des.cmd"
+22:20:18 Dec 15 2026 --- job 96 <sdevice> exited abnormally: exit()
+22:20:19 Dec 15 2026     job 97 <sdevice> started on host 'localhost': "sdevice --xml pp97_des.cmd"
+22:24:23 Dec 15 2026 --- job 97 <sdevice> exited abnormally: exit()
+22:24:24 Dec 15 2026     job 98 <sdevice> started on host 'localhost': "sdevice --xml pp98_des.cmd"
+22:28:09 Dec 15 2026 --- job 98 <sdevice> exited abnormally: exit()
+22:28:10 Dec 15 2026     job 99 <sdevice> started on host 'localhost': "sdevice --xml pp99_des.cmd"
+22:34:39 Dec 15 2026 --- job 99 <sdevice> exited abnormally: exit()
+22:34:40 Dec 15 2026     job 100 <sdevice> started on host 'localhost': "sdevice --xml pp100_des.cmd"
+22:39:02 Dec 15 2026 --- job 100 <sdevice> exited abnormally: exit()
+22:39:03 Dec 15 2026     job 104 <sdevice> started on host 'localhost': "sdevice --xml pp104_des.cmd"
+22:43:29 Dec 15 2026 --- job 104 <sdevice> exited abnormally: exit()
+22:43:30 Dec 15 2026     job 105 <sdevice> started on host 'localhost': "sdevice --xml pp105_des.cmd"
+22:47:35 Dec 15 2026 --- job 105 <sdevice> exited abnormally: exit()
+22:47:36 Dec 15 2026     job 106 <sdevice> started on host 'localhost': "sdevice --xml pp106_des.cmd"
+23:47:12 Dec 15 2026 +++ job 106 <sdevice> done: exit(0)
+23:47:14 Dec 15 2026     job 107 <sdevice> started on host 'localhost': "sdevice --xml pp107_des.cmd"
+23:52:37 Dec 15 2026 +++ job 107 <sdevice> done: exit(0)
+23:52:38 Dec 15 2026     job 108 <sdevice> started on host 'localhost': "sdevice --xml pp108_des.cmd"
+23:57:21 Dec 15 2026 +++ job 108 <sdevice> done: exit(0)
+23:57:22 Dec 15 2026     job 109 <sdevice> started on host 'localhost': "sdevice --xml pp109_des.cmd"
+00:02:48 Dec 16 2026 +++ job 109 <sdevice> done: exit(0)
+00:02:49 Dec 16 2026     job 110 <sdevice> started on host 'localhost': "sdevice --xml pp110_des.cmd"
+00:08:28 Dec 16 2026 +++ job 110 <sdevice> done: exit(0)
+00:08:29 Dec 16 2026     job 111 <sdevice> started on host 'localhost': "sdevice --xml pp111_des.cmd"
+00:16:39 Dec 16 2026 +++ job 111 <sdevice> done: exit(0)
+00:16:40 Dec 16 2026     job 112 <sdevice> started on host 'localhost': "sdevice --xml pp112_des.cmd"
+00:23:48 Dec 16 2026 +++ job 112 <sdevice> done: exit(0)
+00:23:49 Dec 16 2026     job 117 <sdevice> started on host 'localhost': "sdevice --xml pp117_des.cmd"
+12:31:51 Dec 16 2026 +++ job 117 <sdevice> done: exit(0)
+12:31:52 Dec 16 2026     job 118 <sdevice> started on host 'localhost': "sdevice --xml pp118_des.cmd"
+09:20:08 Dec 17 2026 <TP_Calib> aborted: aborted
+09:20:57 Dec 17 2026 <TP_Calib> submitted to the batch system
+09:20:58 Dec 17 2026     job 94 <sdevice> started on host 'localhost': "sdevice --xml pp94_des.cmd"
+09:39:57 Dec 17 2026 +++ job 94 <sdevice> done: exit(0)
+09:39:58 Dec 17 2026     job 95 <sdevice> started on host 'localhost': "sdevice --xml pp95_des.cmd"
+09:57:21 Dec 17 2026 +++ job 95 <sdevice> done: exit(0)
+09:57:22 Dec 17 2026     job 96 <sdevice> started on host 'localhost': "sdevice --xml pp96_des.cmd"
+10:23:24 Dec 17 2026 --- job 96 <sdevice> exited abnormally: exit()
+10:23:25 Dec 17 2026     job 97 <sdevice> started on host 'localhost': "sdevice --xml pp97_des.cmd"
+10:56:29 Dec 17 2026 --- job 97 <sdevice> exited abnormally: exit()
+10:56:30 Dec 17 2026     job 98 <sdevice> started on host 'localhost': "sdevice --xml pp98_des.cmd"
+11:25:09 Dec 17 2026 --- job 98 <sdevice> exited abnormally: exit()
+11:25:10 Dec 17 2026     job 99 <sdevice> started on host 'localhost': "sdevice --xml pp99_des.cmd"
+12:05:46 Dec 17 2026 --- job 99 <sdevice> exited abnormally: exit()
+12:05:47 Dec 17 2026     job 100 <sdevice> started on host 'localhost': "sdevice --xml pp100_des.cmd"
+12:41:05 Dec 17 2026 --- job 100 <sdevice> exited abnormally: exit()
+12:41:06 Dec 17 2026     job 104 <sdevice> started on host 'localhost': "sdevice --xml pp104_des.cmd"
+13:05:39 Dec 17 2026 +++ job 104 <sdevice> done: exit(0)
+13:05:40 Dec 17 2026     job 105 <sdevice> started on host 'localhost': "sdevice --xml pp105_des.cmd"
+13:27:25 Dec 17 2026 +++ job 105 <sdevice> done: exit(0)
+13:27:26 Dec 17 2026     job 106 <sdevice> started on host 'localhost': "sdevice --xml pp106_des.cmd"
+13:51:17 Dec 17 2026 +++ job 106 <sdevice> done: exit(0)
+13:51:18 Dec 17 2026     job 107 <sdevice> started on host 'localhost': "sdevice --xml pp107_des.cmd"
+14:19:37 Dec 17 2026 +++ job 107 <sdevice> done: exit(0)
+14:19:38 Dec 17 2026     job 161 <sdevice> started on host 'localhost': "sdevice --xml pp161_des.cmd"
+14:43:27 Dec 17 2026 +++ job 161 <sdevice> done: exit(0)
+14:43:29 Dec 17 2026     job 96 <sdevice> started on host 'localhost': "sdevice --xml pp96_des.cmd"
+15:06:41 Dec 17 2026 +++ job 96 <sdevice> done: exit(0)
+15:06:42 Dec 17 2026     job 97 <sdevice> started on host 'localhost': "sdevice --xml pp97_des.cmd"
+15:33:21 Dec 17 2026 +++ job 97 <sdevice> done: exit(0)
+15:33:22 Dec 17 2026     job 98 <sdevice> started on host 'localhost': "sdevice --xml pp98_des.cmd"
+16:02:43 Dec 17 2026 --- job 98 <sdevice> exited abnormally: exit()
+16:02:45 Dec 17 2026     job 99 <sdevice> started on host 'localhost': "sdevice --xml pp99_des.cmd"
+16:38:58 Dec 17 2026 +++ job 99 <sdevice> done: exit(0)
+16:38:59 Dec 17 2026     job 98 <sdevice> started on host 'localhost': "sdevice --xml pp98_des.cmd"

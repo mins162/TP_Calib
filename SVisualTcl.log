@@ -1,0 +1,25 @@
+###########################################
+# Sentaurus Visual T-2022.03.
+# Tcl log file.
+#------------------------------------------
+# Date: Dec 15, 2026. 15:57:22.
+# Version: 33.0.7486838 (0.7486838)
+# Mode: Interactive (GUI).
+# Mesa: enabled.
+# Hostname: posemi01.
+# Machine: Linux, x86_64, x86_64.
+# Kernel: 4.18.0-348.7.1.el8_5.x86_64.
+###########################################
+
+load_file /home/posemi0028/STDB/TP_Calib/n4_fps.tdr -fod
+create_plot -dataset n4_fps
+select_plots {Plot_n4_fps}
+#-> Plot_n4_fps
+#-> Plot_n4_fps
+#-> n4_fps
+load_file /home/posemi0028/STDB/TP_Calib/n4_fps.tdr -fod
+create_plot -dataset n4_fps_2
+select_plots {Plot_n4_fps_2}
+#-> Plot_n4_fps_2
+#-> Plot_n4_fps_2
+#-> n4_fps_2
