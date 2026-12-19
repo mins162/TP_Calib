@@ -10,12 +10,17 @@ fi
 mkdir -p "work/$c" results
 cd "work/$c" || exit 1
 ok=0
-deck=main; cmdfile="../../cases/${c}_des.cmd"
-# the main deck already failed here before: go straight to the fallback deck
-if [ -f "../../cases/${c}_alt.cmd" ] && { [ -d failed_main ] || grep -q "Step-size less than MinStep" "$c.out" 2>/dev/null; }; then
-  [ -d failed_main ] || { mkdir -p failed_main && mv -f "$c.out" "${c}_des.plt" "${c}_des.log" failed_main/ 2>/dev/null; }
-  deck=alt; cmdfile="../../cases/${c}_alt.cmd"
+# decks tried in turn after a convergence failure: main, then the fallbacks that exist
+DECKS=(main); for d in alt alt2 alt3; do [ -f "../../cases/${c}_${d}.cmd" ] && DECKS+=($d); done
+deckfile() { [ $1 = main ] && echo "../../cases/${c}_des.cmd" || echo "../../cases/${c}_$1.cmd"; }
+# an earlier run of this case already failed with some decks here: skip those
+k=0; while [ $k -lt $(( ${#DECKS[@]} - 1 )) ] && [ -d "failed_${DECKS[$k]}" ]; do k=$((k+1)); done
+# the last attempt (deck k) stopped on convergence but was never moved aside
+if [ $k -lt $(( ${#DECKS[@]} - 1 )) ] && grep -q "Step-size less than MinStep" "$c.out" 2>/dev/null; then
+  mkdir -p "failed_${DECKS[$k]}" && mv -f "$c.out" "${c}_des.plt" "${c}_des.log" "failed_${DECKS[$k]}/" 2>/dev/null
+  k=$((k+1))
 fi
+deck=${DECKS[$k]}; cmdfile=$(deckfile $deck)
 for try in $(seq 1 60); do
   rm -f "${c}_des.plt"
   t0=$(date +%s)
@@ -25,11 +30,11 @@ for try in $(seq 1 60); do
   if [ $rc -eq 0 ] && grep -q "simulation finished" "$c.out" && [ -s "${c}_des.plt" ]; then ok=1; break; fi
   # licence hiccup (all seats busy / server unreachable): wait and try again
   if grep -qE "FlexNet Licensing error|Error checking .* licenses" "$c.out"; then sleep 90; continue; fi
-  # convergence failure: keep the output, then try the fallback deck once
-  if [ $deck = main ] && [ -f "../../cases/${c}_alt.cmd" ]; then
-    mkdir -p failed_main && mv -f "$c.out" "${c}_des.plt" "${c}_des.log" failed_main/ 2>/dev/null
-    echo "$c: main deck did not converge ($(grep -m1 -o 'Step-size less than MinStep' failed_main/$c.out)) - trying ${c}_alt.cmd"
-    deck=alt; cmdfile="../../cases/${c}_alt.cmd"; continue
+  # convergence failure: keep the output, then go on to the next deck
+  if [ $k -lt $(( ${#DECKS[@]} - 1 )) ]; then
+    mkdir -p "failed_$deck" && mv -f "$c.out" "${c}_des.plt" "${c}_des.log" "failed_$deck/" 2>/dev/null
+    k=$((k+1)); echo "$c: $deck deck did not converge - trying ${DECKS[$k]}"
+    deck=${DECKS[$k]}; cmdfile=$(deckfile $deck); continue
   fi
   break
 done

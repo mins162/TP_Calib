@@ -88,7 +88,7 @@ def par_scaled(dev, s):
     return hdr + par
 
 
-def alt_deck(cmd, dev):
+def alt_deck(cmd, dev, level=1):
     """Fallback deck (run_one.sh tries it once if the main deck fails to converge).
     Same physics and the same 13 bias points, but (V/2, V) points are reached by turning
     the gate on from the off state (drain biased at Vg = 0 first), not by turning it off
@@ -106,13 +106,23 @@ def alt_deck(cmd, dev):
                     for k, v in goals.items())
         return ("  Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-9 MaxStep=0.25\n"
                 + g.rstrip("\n") + " ){ Coupled{ Poisson Electron Hole } }\n")
-    steps = [q(drain=3.0), q(gate=1.5),                       # (1.5, 3) from the off state
+    # (1.5, 3) from the off state: drain first (alt, alt2) or gate first (alt3; A3_P_s0.5_T150
+    # stopped right after Vg left 0 V with Vd = -3 V at 150 C on the alt deck)
+    steps = [q(gate=1.5), q(drain=3.0)] if level == 3 else [q(drain=3.0), q(gate=1.5)]
+    steps += [
              q(gate=2.0, drain=4.0), q(gate=2.5, drain=5.0), q(gate=3.0, drain=6.0),
-             q(drain=3.0), q(drain=1.5),                       # (3, 3), (3, 1.5)
-             q(gate=2.0, drain=2.0),
-             q(gate=4.0, drain=4.0), q(drain=2.0),
-             q(gate=5.0, drain=5.0), q(drain=2.5),
-             q(gate=6.0, drain=6.0), q(drain=3.0)]
+             q(drain=3.0), q(drain=1.5)]                       # (3, 3), (3, 1.5)
+    if level == 1:
+        steps += [q(gate=2.0, drain=2.0),
+                  q(gate=4.0, drain=4.0), q(drain=2.0),
+                  q(gate=5.0, drain=5.0), q(drain=2.5),
+                  q(gate=6.0, drain=6.0), q(drain=3.0)]
+    else:
+        # alt2, alt3: |Vg| only increases from here; (2, 2) (VDD = 2 V, not used for I_eff) is dropped.
+        # B_P_dN3.0e11_T150 stopped on the alt ramp (3, 1.5) -> (2, 2).
+        steps += [q(gate=4.0, drain=2.0), q(drain=4.0),
+                  q(gate=5.0, drain=2.5), q(drain=5.0),
+                  q(gate=6.0, drain=3.0), q(drain=6.0)]
     solve = ("Solve {\n"
              "  Coupled( Iterations=100 LineSearchDamping=1e-8 ){ Poisson }\n"
              "  Coupled{ Poisson Electron Hole }\n\n" + "".join(steps) + "}\n")
@@ -166,6 +176,8 @@ def main():
         if not name.startswith("chk_"):
             dev = name.split("_")[1]
             open(os.path.join(CASES, name + "_alt.cmd"), "w").write(alt_deck(cmd, dev))
+            open(os.path.join(CASES, name + "_alt2.cmd"), "w").write(alt_deck(cmd, dev, 2))
+            open(os.path.join(CASES, name + "_alt3.cmd"), "w").write(alt_deck(cmd, dev, 3))
     # chk_* are run first on the main account; ORDER holds the cases run.sh splits
     with open(os.path.join(CASES, "ORDER"), "w") as f:
         f.write("\n".join(n for n, _, _ in cases if not n.startswith("chk_")) + "\n")
