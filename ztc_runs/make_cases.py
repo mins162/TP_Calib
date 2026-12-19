@@ -88,6 +88,37 @@ def par_scaled(dev, s):
     return hdr + par
 
 
+def alt_deck(cmd, dev):
+    """Fallback deck (run_one.sh tries it once if the main deck fails to converge).
+    Same physics and the same 13 bias points, but (V/2, V) points are reached by turning
+    the gate on from the off state (drain biased at Vg = 0 first), not by turning it off
+    from (V, V/2), which is where B_P_dN5.4e10_T70 and base_P_T150 stopped; plus the
+    robust numerics of the 150 C decks."""
+    sg = -1 if dev == "P" else 1
+    if "ErrRef(Electron)=1e13 ErrRef(Hole)=1e10" not in cmd:
+        cmd = re.sub(r"RHSmin=1e-10[^\n]*\n\s*Notdamped=100 Iterations=30",
+                     "RHSmin=1e-10 ErrRef(Electron)=1e13 ErrRef(Hole)=1e10\n  Iterations=20", cmd)
+        cmd = re.sub(r"\n\s*ErrRef\(Electron\)=1e13\n\s*ErrRef\(Hole\)=1e13", "", cmd)
+    assert "Iterations=20" in cmd, dev
+
+    def q(**goals):
+        g = "".join('    Goal{ Name="%s"%s Voltage=%.1f }\n' % (k, " " * (6 - len(k)), sg * v)
+                    for k, v in goals.items())
+        return ("  Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-9 MaxStep=0.25\n"
+                + g.rstrip("\n") + " ){ Coupled{ Poisson Electron Hole } }\n")
+    steps = [q(drain=3.0), q(gate=1.5),                       # (1.5, 3) from the off state
+             q(gate=2.0, drain=4.0), q(gate=2.5, drain=5.0), q(gate=3.0, drain=6.0),
+             q(drain=3.0), q(drain=1.5),                       # (3, 3), (3, 1.5)
+             q(gate=2.0, drain=2.0),
+             q(gate=4.0, drain=4.0), q(drain=2.0),
+             q(gate=5.0, drain=5.0), q(drain=2.5),
+             q(gate=6.0, drain=6.0), q(drain=3.0)]
+    solve = ("Solve {\n"
+             "  Coupled( Iterations=100 LineSearchDamping=1e-8 ){ Poisson }\n"
+             "  Coupled{ Poisson Electron Hole }\n\n" + "".join(steps) + "}\n")
+    return re.sub(r"Solve \{.*\Z", solve, cmd, flags=re.S)
+
+
 def check_deck(name, resist):
     """PMOS L20 linear point: Vd = -0.1 V, Vg ramped to -6 V, 30 C."""
     cmd = deck("P", name, 30, resist=resist)
@@ -132,6 +163,9 @@ def main():
     for name, cmd, par in cases:
         open(os.path.join(CASES, name + "_des.cmd"), "w").write(cmd)
         open(os.path.join(CASES, name + ".par"), "w").write(par)
+        if not name.startswith("chk_"):
+            dev = name.split("_")[1]
+            open(os.path.join(CASES, name + "_alt.cmd"), "w").write(alt_deck(cmd, dev))
     # chk_* are run first on the main account; ORDER holds the cases run.sh splits
     with open(os.path.join(CASES, "ORDER"), "w") as f:
         f.write("\n".join(n for n, _, _ in cases if not n.startswith("chk_")) + "\n")
