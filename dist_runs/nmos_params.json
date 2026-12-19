@@ -1,0 +1,8 @@
+{
+  "_status": "PROVISIONAL (2026-12-19): best case so far of the NMOS calibration (nmos_calib/r1_mu200, rms 3.4 % vs 11/19 W10/L10 Vd=5 V). Update and re-run make_cases.py when the calibration is final.",
+  "Qf": "0.93e12",
+  "Dit": "1.5e12",
+  "mumax_e": 200.0,
+  "BC_scale_e": 1.0,
+  "delta_scale_e": 1.0
+}
