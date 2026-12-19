@@ -1,5 +1,3 @@
-
-
 File {
   Grid      = "../../../n49_fps.tdr"
   Parameter = "../../cases/n104.par"
@@ -24,7 +22,7 @@ Physics (Material=Silicon) {
 }
 
 Physics (MaterialInterface="Silicon/Oxide") {
-  Charge( Conc=0.93e12 )
+  Charge( Conc=8.9e11 )
   Traps(
     ( Acceptor Uniform fromMidBandGap EnergyMid=0.28  EnergySig=0.56 Conc=1.5e12 eXsection=1e-15 hXsection=1e-15 )
     ( Donor    Uniform fromMidBandGap EnergyMid=-0.28 EnergySig=0.56 Conc=1.5e12 eXsection=1e-15 hXsection=1e-15 )
@@ -40,6 +38,8 @@ Math {
   Extrapolate Derivatives RelErrControl Digits=5 RHSmin=1e-10
   Notdamped=100 Iterations=30 DirectCurrent ExitOnFailure
   NumberOfThreads=4
+  ErrRef(Electron)=1e13
+  ErrRef(Hole)=1e13
 }
 
 Solve {
@@ -56,6 +56,9 @@ Solve {
     Goal{ Name="gate"  Voltage=3.0 }
     Goal{ Name="drain" Voltage=1.5 } ){ Coupled{ Poisson Electron Hole } }
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
+    Goal{ Name="gate"  Voltage=3.0 }
+    Goal{ Name="drain" Voltage=3.0 } ){ Coupled{ Poisson Electron Hole } }
+  Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
     Goal{ Name="gate"  Voltage=1.5 }
     Goal{ Name="drain" Voltage=3.0 } ){ Coupled{ Poisson Electron Hole } }
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
@@ -64,6 +67,9 @@ Solve {
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
     Goal{ Name="gate"  Voltage=4.0 }
     Goal{ Name="drain" Voltage=2.0 } ){ Coupled{ Poisson Electron Hole } }
+  Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
+    Goal{ Name="gate"  Voltage=4.0 }
+    Goal{ Name="drain" Voltage=4.0 } ){ Coupled{ Poisson Electron Hole } }
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
     Goal{ Name="gate"  Voltage=2.0 }
     Goal{ Name="drain" Voltage=4.0 } ){ Coupled{ Poisson Electron Hole } }
@@ -74,6 +80,9 @@ Solve {
     Goal{ Name="gate"  Voltage=5.0 }
     Goal{ Name="drain" Voltage=2.5 } ){ Coupled{ Poisson Electron Hole } }
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
+    Goal{ Name="gate"  Voltage=5.0 }
+    Goal{ Name="drain" Voltage=5.0 } ){ Coupled{ Poisson Electron Hole } }
+  Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
     Goal{ Name="gate"  Voltage=2.5 }
     Goal{ Name="drain" Voltage=5.0 } ){ Coupled{ Poisson Electron Hole } }
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
@@ -82,6 +91,9 @@ Solve {
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
     Goal{ Name="gate"  Voltage=6.0 }
     Goal{ Name="drain" Voltage=3.0 } ){ Coupled{ Poisson Electron Hole } }
+  Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
+    Goal{ Name="gate"  Voltage=6.0 }
+    Goal{ Name="drain" Voltage=6.0 } ){ Coupled{ Poisson Electron Hole } }
   Quasistationary( InitialStep=0.05 Increment=1.5 MinStep=1e-6 MaxStep=0.25
     Goal{ Name="gate"  Voltage=3.0 }
     Goal{ Name="drain" Voltage=6.0 } ){ Coupled{ Poisson Electron Hole } }

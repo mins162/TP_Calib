@@ -1,5 +1,3 @@
-
-
 File {
   Grid      = "../../../n49_fps.tdr"
   Parameter = "../../cases/n177.par"
@@ -24,7 +22,7 @@ Physics (Material=Silicon) {
 }
 
 Physics (MaterialInterface="Silicon/Oxide") {
-  Charge( Conc=0.93e12 )
+  Charge( Conc=8.9e11 )
   Traps(
     ( Acceptor Uniform fromMidBandGap EnergyMid=0.28  EnergySig=0.56 Conc=1.5e12 eXsection=1e-15 hXsection=1e-15 )
     ( Donor    Uniform fromMidBandGap EnergyMid=-0.28 EnergySig=0.56 Conc=1.5e12 eXsection=1e-15 hXsection=1e-15 )

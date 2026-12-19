@@ -4,17 +4,21 @@ sdevice가 한 계정에서 동시에 5개까지만 실행돼서(라이선스 �
 SWB 없이 돌리고 결과(.plt)만 git으로 되돌려 받기 위한 폴더입니다.
 
 지금 들어 있는 케이스는 **NMOS sat 14개** (SWB 노드 n104–n110, n172–n178)입니다.
-SWB가 만든 `ppN_des.cmd/.par`를 그대로 가져와 NMOS 캘리브레이션 값만 바꾼 것이라
-bias 경로와 mesh는 원래 노드와 같습니다.
+현재 덱(`IdVg_des.cmd`, `sdevice.par`)을 전처리한 파일을 그대로 가져온 것이고,
+구조 파일과 파라미터 파일의 경로만 바꿨습니다.
+
+**NMOS 캘리브레이션 값 (최종, 2026-12-19): Qf = 8.9e11 cm⁻², 전자 mumax = 220 cm²/Vs**
+(11/19 W10/L10, Vd = 5 V Id-Vg에 맞춤).
 
 | 노드 | 내용 | 온도 |
 |---|---|---|
 | n104–n110 | NMOS W10/L20 sat (Ieff bias points) | 30, 50, 70, 90, 110, 130, 150 °C |
 | n172–n178 | 같은 것, mobility 온도 의존성 제거 (satT0) | 30 … 150 °C |
 
-> `nmos_params.json`의 값은 **잠정값**입니다 (`_status` 참고). 캘리브레이션이 확정되면
-> 메인 계정에서 값을 고치고 `python3 make_cases.py`를 다시 돌린 뒤 push 하세요.
-> 입력이 바뀌면 이전 결과는 자동으로 "STALE"로 걸러집니다.
+> 처음 올린 케이스(커밋 fcd6644)는 잠정값(Qf 0.93e12, mumax 200)이었습니다. 그 케이스로
+> 돌린 결과는 Ieff가 최종값보다 약 5 % 낮고, 병합할 때 자동으로 "STALE"로 걸러집니다.
+> 덱이 다시 바뀌면 메인 계정에서 `python3 make_cases.py`를 돌려 케이스를 새로 만들고
+> push 하세요.
 
 ## 다른 계정에서 (돌리는 쪽)
 
@@ -40,7 +44,8 @@ cd TP_Calib/dist_runs
 ./collect.sh                       # 모든 runs/* 브랜치에서 results/ 파일만 가져옴
 python3 merge_results.py           # 무엇이 들어갈지 확인 (dry run)
 python3 merge_results.py --apply   # results/nN_des.plt -> ../nN_des.plt (기존 파일은 backup/에 보관)
-python3 ../figs/make_figs.py       # 그림 다시 그리기
+python3 plot_results.py            # 받은 결과 확인용 그림 (results_plot.png)
+python3 ../figs/make_figs.py       # 발표용 그림 다시 그리기
 ```
 
 - `collect.sh`는 브랜치를 바꾸거나 merge commit을 만들지 않고, `results/` 아래 파일만 가져옵니다.
@@ -50,8 +55,9 @@ python3 ../figs/make_figs.py       # 그림 다시 그리기
 ## 다른 노드도 나누고 싶을 때 (메인 계정)
 
 ```bash
-python3 make_cases.py 98 99 100     # 단일 소자 노드 번호 (PMOS는 값 변경 없이 복사)
+python3 make_cases.py --src .. 98 99 100   # ../ppN_des.cmd/.par (SWB가 전처리한 파일)에서 생성
 git add dist_runs/cases && git commit -m "dist_runs: more cases" && git push
 ```
 
+`make_cases.py`의 기본 소스는 `../nmos_calib/sat_rerun/`(현재 덱을 전처리한 NMOS sat 노드)입니다.
 mixed-mode 인버터 노드(inv3–inv6)는 지원하지 않습니다.

@@ -1,7 +1,11 @@
-* NMOS-calibrated electrons (dist_runs/nmos_params.json): Qf=0.93e12 Dit=1.5e12 mumax_e=200 BC_scale_e=1 delta_scale_e=1
-* TP_Calib parameter file (holes only; electrons keep Sentaurus defaults)
-* Lombardi surface mobility for holes: B, C scaled by 0.92 (from gm_max, round 2);
-* delta (surface roughness) scaled by the SWB parameter Mob.
+* TP_Calib parameter file
+* Holes (PMOS calibration, device N 12/13):
+*   Lombardi surface mobility: B, C scaled by 0.92 (from gm_max, round 2);
+*   delta (surface roughness) scaled by the SWB parameter Mob.
+* Electrons (NMOS calibration, 11/19 W10/L10 Vd = 5 V Id-Vg, see nmos_calib/):
+*   mumax lowered from 1417 to _MUN_ cm2/Vs (field-independent reduction); applied
+*   only to NMOS nodes and to the mixed-mode inverter, so PMOS nodes are unchanged.
+*   No NMOS temperature data exist: the default temperature exponents are kept.
 * Mode satT0: all mobility temperature exponents set to 0 (T-independent mobility),
 * so that only the threshold / carrier-statistics temperature dependence remains.
 Material = "Silicon" {
@@ -12,7 +16,7 @@ Material = "Silicon" {
     k     = 0 , 0
   }
   ConstantMobility {
-    mumax = 2.0000e+02 , 4.705e+02
+    mumax = 2.2000e+02 , 4.7050e+02
     Exponent = 0 , 0
   }
   HighFieldDependence {
@@ -20,3 +24,4 @@ Material = "Silicon" {
     vsatexp = 0 , 0
   }
 }
+
