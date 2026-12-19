@@ -10,7 +10,7 @@ fi
 mkdir -p "work/$c" results
 cd "work/$c" || exit 1
 ok=0
-for try in 1 2 3 4 5; do
+for try in $(seq 1 60); do
   rm -f "${c}_des.plt"
   t0=$(date +%s)
   echo "$c: start (try $try) $(date '+%H:%M:%S')"
