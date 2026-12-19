@@ -1,0 +1,4 @@
+*.tdr
+!grid/*.tdr
+*.sav
+*_des.log
