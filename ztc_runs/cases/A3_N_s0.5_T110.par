@@ -1,0 +1,24 @@
+* ZTC plan A3: mobility temperature exponents scaled by s = 0.5
+* TP_Calib parameter file
+* Holes (PMOS calibration, device N 12/13):
+*   Lombardi surface mobility: B, C scaled by 0.92 (from gm_max, round 2);
+*   delta (surface roughness) scaled by the SWB parameter Mob.
+* Electrons (NMOS calibration, 11/19 W10/L10 Vd = 5 V Id-Vg, see nmos_calib/):
+*   mumax lowered from 1417 to _MUN_ cm2/Vs (field-independent reduction); applied
+*   only to NMOS nodes and to the mixed-mode inverter, so PMOS nodes are unchanged.
+*   No NMOS temperature data exist: the default temperature exponents are kept.
+* Mode satT0: all mobility temperature exponents set to 0 (T-independent mobility),
+* so that only the threshold / carrier-statistics temperature dependence remains.
+Material = "Silicon" {
+  EnormalDependence {
+    k     = 0.5 , 0.5
+    B     = 4.7500e+07 , 9.131e+06
+    C     = 5.8000e+02 , 2.711e+03
+    delta = 5.8200e+14 , 30819000000000.0
+  }
+  ConstantMobility {
+    mumax = 2.2000e+02 , 4.7050e+02
+    Exponent = 1.25 , 1.1
+  }
+}
+

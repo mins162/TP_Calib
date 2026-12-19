@@ -1,0 +1,14 @@
+* TP_Calib parameter file (holes only; electrons keep Sentaurus defaults)
+* Lombardi surface mobility for holes: B, C scaled by 0.92 (from gm_max, round 2);
+* delta (surface roughness) scaled by the SWB parameter Mob.
+* Mode satT0: all mobility temperature exponents set to 0 (T-independent mobility),
+* so that only the threshold / carrier-statistics temperature dependence remains.
+Material = "Silicon" {
+  EnormalDependence {
+    B     = 4.7500e+07 , 9.131e+06
+    C     = 5.8000e+02 , 2.711e+03
+    delta = 5.8200e+14 , 30819000000000.0
+  }
+}
+
+
